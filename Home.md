@@ -1,13 +1,9 @@
 Welcome to the awless wiki!
 
-# Goals
+`awless` is a nice, easy-to-use command line interface (CLI) to manage Amazon Web Services.
+It is designed to keep simple and secure the display, creation, update and deletion of virtual resources.
 
-- A nice, easy-to-use CLI for AWS
-- Automatically manages configuration, never fiddle with JSON definitions manually again
-- Support for IAM, EC2
+# Wiki pages
 
-# Design
-
-# Implementation
-
-awless is implemented using [Go](https://golang.org/).
+- [User Manual](https://github.com/wallix/awless/wiki/User-Manual).
+- [Common Use Cases](https://github.com/wallix/awless/wiki/Common-use-cases).
