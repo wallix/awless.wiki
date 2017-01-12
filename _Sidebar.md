@@ -1,4 +1,4 @@
-[`awless` wiki](https://github.com/wallix/awless/wiki/)
+* [`awless` wiki](https://github.com/wallix/awless/wiki/)
 
 ----
 
@@ -11,4 +11,4 @@
 
 ----
 
-[[Common Use Cases]]
+* [[Common Use Cases]]
