@@ -2,20 +2,33 @@
 
 ## awless help
 
-Get main help from the CLI
+To get the main help from the CLI
 
     $ awless
 
-Get help on a specific command
+To get help on a specific command
 
     $ awless help list
 
 ## awless list
 
-You can list various resources:
+To list resources:
 
+    $ awless list vpcs
+    $ awless list subnets
     $ awless list instances
+    $ awless list roles
+    $ awless list policies
+    $ awless list groups
+    $ awless list users
+    
+You can specify the format in which `awless` display the results (for now, csv or table):
+    
     $ awless list users --format csv
+    
+`awless` can sort the results according to one or more columns :
+
+    $ awless list instances --sort state
     $ awless list roles --sort name,id
 
 Listing resources by default performs queries directly to AWS.
@@ -25,61 +38,94 @@ If you want, you can also query the local snapshot:
 
 ## awless show
 
-Show details of resources
+To show details of resources
 
-    $ awless show instance i-abcd1234
-    $ awless show user AKIAIOSFODNN7EXAMPLE --local # List the subnets of your local cloud snapshot
-        ...
+    $ awless show vpc vpc-id
+    $ awless show subnet subnet-id
+    $ awless show instance instance-id
+    $ awless show role role-id
+    $ awless show policie policie-id
+    $ awless show group group-id
+    $ awless show user user-id
 
-## awless show revisions
+`awless` can also show the details of resources from your local snapshot
 
-Show the history of changes to your cloud
+    $ awless show user AKIAIOSFODNN7EXAMPLE --local
     
-        $ awless show revisions # Last 10 revisions (= sync)
-        $ awless show revisions -n 3 --properties # Last 3 revisions with their properties
-        $ awless show revisions --group-by-week # Group changes by week
 
 ## awless sync
 
-Synchronize your local snapshot with the current cloud infrastructure on AWS
+To synchronize your local snapshot with the current cloud infrastructure on AWS
 
     $ awless sync
+    
+With the verbose flag (--verbose or -v), `awless sync` will display what is fetched from AWS.
+
+    $ awless sync --verbose
 
 ## awless diff
 
-Diff your local snapshot with the current cloud infrastructure on AWS
+To diff your local snapshot with the current cloud infrastructure on AWS
 
     $ awless diff
+    
+`awless diff` will not display anything if your local snapshot is identical with the cloud infrastructure on AWS.
+
+With the `--properties` or `-p`, `awless diff` will also take into account the resource properties when diffing.
+
+    $ awless diff --properties 
+
+## awless show revisions
+
+To show the history of changes to your cloud.
+    
+      $ awless show revisions # Last 10 revisions (= sync)
+      
+By default, `awless show revisions` takes into account the 10 last revisions (= snapshots) of the cloud. You can change the number of revision by using the `--number` or `-n` flag.
+
+      $ awless show revisions --number 3
+      
+With the `--properties` or `-p`, `awless` will show the revisions taking into account also the resources properties.
+
+By default, all revisions are collapsed in one diff. But you can change this behavior using the `--group-by-week`, `--group-by-day` or `--no-group` flags. 
+
+      $ awless show revisions --group-by-week # Group changes by week
 
 ## awless ssh
 
-Connect to instances via SSH
+To connect to instances via SSH
 
-    $ awless ssh i-abcd1234 # Connect to instance by ssh using your keys stored in ~/.awless/keys
-    $ awless ssh ubuntu@i-abcd1234 # Use a specific user
+    $ awless ssh i-abcd1234
+    
+`awless` automatically find in the instance property the ssh key that must be used to connect to this instance.
+This key has to be stored in `$AWLESS_HOME/keys`
+
+`awless ssh` will try several default users to connect to the instance (*e.g.*, `ubuntu`,`ec2-user`, `root`...).
+But you can also specify the user that will be used.
+
+    $ awless ssh my-user@i-abcd1234
     
 ## awless history
 
-Show or delete the history of commands entered in awless
+To show the history of commands entered in `awless`
 
     $ awless history show
+    
+To empty this history 
+
     $ awless history delete
 
 ## awless whoami    
 
-Display the current AWS user and account
+To display the current AWS user and account
 
     $ awless whoami
     
 ## awless config
 
-Show config
+To show `awless` config
 
     $ awless config
-
-
-
-
 
 
 
