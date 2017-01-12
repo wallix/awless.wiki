@@ -1,0 +1,20 @@
+# Install
+
+Download the latest awless executable
+
+- (Windows/Linux/macOS) [from Github](https://github.com/wallix/awless/releases/latest)
+- (Windows/Linux/macOS) with go `go get github.com/wallix/awless`
+- (macOS) using brew: `brew install awless`
+
+# Getting started
+
+If you have previously used `aws` CLI or `aws-shell`, you don't need to do anything! Your credentials will be automatically loaded by `awless` from the `~/.aws/credentials` folder.
+
+Otherwise, get your AWS credentials from [IAM console](https://console.aws.amazon.com/iam/home?#home).
+Then, you can either download and store them to `~/.aws/credentials` (Unix) or `%UserProfile%\.aws` (Windows).
+Or, export the environment variables `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` in your shell session:
+
+	export AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+	export AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+	
+You can find more information about how to get your AWS credentials on [Amazon Web Services user guide](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-set-up.html).
