@@ -5,5 +5,9 @@ It is designed to keep simple and secure the display, creation, update and delet
 
 # Wiki pages
 
-- [User Manual](https://github.com/wallix/awless/wiki/User-Manual).
-- [Common Use Cases](https://github.com/wallix/awless/wiki/Common-use-cases).
+- User Manual
+	- [Installation](./Installation)
+  - [Setup Bash or Zsh autocomplete](./Setup-Autocomplete)
+  - [`awless` Commands](./Commands)
+  - [Building `awless` and contributing](./Contributing)
+- [Common Use Cases](./Common-use-cases).

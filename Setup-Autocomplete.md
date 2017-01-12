@@ -1,4 +1,4 @@
-# Bash and Zsh autocomplete
+# Setup Bash or Zsh autocomplete
 
 You can easily generate `awless` completion, either for bash or zsh.
 
