@@ -1,4 +1,6 @@
-## [`awless` wiki home](https://github.com/wallix/awless/wiki/)
+## `awless` wiki
+
+* [Home](https://github.com/wallix/awless/wiki/)
 
 ----
 
