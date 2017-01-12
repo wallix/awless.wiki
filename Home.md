@@ -5,7 +5,8 @@ It is designed to keep simple and secure the display, creation, update and delet
 
 - User Manual
 	- [Installation](./Installation)
+	- [Building and testing](./Building)
   - [Setup `bash` or `zsh` autocomplete](./Setup-Autocomplete)
   - [`awless` commands](./Commands)
-  - [Building `awless` and contributing](./Contributing)
+  - [[Contributing]]
 - [Common Use Cases](./Common-use-cases).

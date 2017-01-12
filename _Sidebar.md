@@ -7,9 +7,10 @@
 ### User Manual
 
 * [[Installation]]
+* [Building and testing](./Building)
 * [Setup Bash or Zsh autocomplete](./Setup-Autocomplete)
 * [`awless` Commands](./Commands)
-* [Building `awless` and contributing](./Contributing)
+* [[Contributing]]
 
 ----
 

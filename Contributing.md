@@ -1,43 +1,14 @@
-# Building `awless` and contributing
+# Contributing to `awless`
+    
+## Procedure
 
-## Source install
-
-You need first need to [install Go](https://golang.org/doc/install) to build `awless`.
-Then, to download awless sources
-
-    go get github.com/wallix/awless
-
-## Test
-
-    $ cd awless
-    $ go test -race -cover ./...
-		
-or (faster) if you have `govendor` (`get -u github.com/kardianos/govendor`)
-
-		$ govendor test +local
-
-## Build and Run
-
-To run from your local pulled repo
-
-    $ go run main.go list instances
-
-To build a local executable
-
-		$ go build .
-		
-		or
-		
-		$ GOARCH=amd64 GOOS=linux go build . # Cross compilation to Linux amd64
-		
-Then
-
-		$ ./awless list instances
-		
-Or if you want to install to your $GOPATH/bin
-
-		$ go install
-		$ awless list instances
+1. Fork `awless` on github https://github.com/wallix/awless.git
+2. Create a new branch for your feature `git checkout -b feature-branch`
+3. Add your feature and its tests
+4. Commit your changes  `git commit -a -m "New feature"`
+5. Test your changes and the whole `awless` project, following the procedure described [on the building page](./Building#Test) 
+6. Push the branch to your github `git push -u origin feature-branch`
+7. Create a new pull request 
 
 ## About
 
