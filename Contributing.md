@@ -38,3 +38,8 @@ Or if you want to install to your $GOPATH/bin
 
 		$ go install
 		$ awless list instances
+
+## About
+
+`awless` is an open source project created by Henri Binsztok, Quentin Bourgerie, Simon Caplette and François-Xavier Aguessy at Wallix.
+`awless` is released under the Apache License and sponsored by [Wallix](https://github.com/wallix).
