@@ -1,8 +1,8 @@
-* [`awless` wiki](https://github.com/wallix/awless/wiki/)
+# [`awless` wiki home](https://github.com/wallix/awless/wiki/)
 
 ----
 
-### User Manual
+## User Manual
 
 * [[Installation]]
 * [Setup Bash or Zsh autocomplete](./Setup-Autocomplete)
