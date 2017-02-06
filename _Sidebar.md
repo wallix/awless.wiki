@@ -9,7 +9,8 @@
 * [[Installation]]
 * [Building and testing](./Building)
 * [Setup Bash or Zsh autocomplete](./Setup-Autocomplete)
-* [`awless` Commands](./Commands)
+* [Commands](./Commands)
+* [Templates](./Templates)
 * [[Contributing]]
 
 ----
