@@ -4,17 +4,17 @@
 A template in `awless` describes a list of actions updating the cloud. For instance, this would be a one-liner template:
 
 ```
-create instance subnet=subnet-356d517f image=ami-70edb016 type=t2.micro key=$keypair
+create instance subnet=subnet-356d517f image=ami-70edb016 type=t2.micro
 ```
 
-This one line template contains an action `create` on an `entity` followed by a list of params. 
+This one line template contains an action _create_ on an _entity_ followed by a list of params. 
 
 Parameters can be either:
 - given directly through the command line as `key=value` arguments
 - filled transparently filled by your local config defaults (i.e: instance ami, instance type, etc...)
 - completed through dynamic CLI prompting for missing required arguments
 
-Under the hood, an `awless` template is parsed with a [parsing expression grammar](https://en.wikipedia.org/wiki/Parsing_expression_grammar) used to build an [abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) executed by an AWS cloud driver.
+Under the hood, an `awless` template is parsed with a [parsing expression grammar](https://en.wikipedia.org/wiki/Parsing_expression_grammar) in order to build an [abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree). Then the AST is traversed by a given cloud driver (i.e: AWS aws-sdk-go) to perform the action against the cloud
 
 `awless` templates are used with shortcut commands (for example, `awless create instance`) or by launching a template file with `awless run`.
 
