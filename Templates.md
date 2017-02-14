@@ -35,6 +35,7 @@ You can also load more complex templates combining multiple commands in a templa
 For example, the following template file:
 
 ```
+stop instance id=@my-instance
 subnet = create subnet cidr={subnet.cidr} vpc={subnet.vpc}
 create tags resource=$subnet Name={subnet.name}
 update subnet id=$subnet public-vms=true
