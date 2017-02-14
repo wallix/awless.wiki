@@ -22,7 +22,7 @@ The `awless` CLI provides 2 ways of executing templates:
 
         $ awless run ~/templates/create_infra.txt
 
-2. CLI template one-liner
+2. template one-liner
 
         $ awless create instance name=my-instance
         $ awless delete subnet ...
@@ -41,7 +41,13 @@ attach routetable id=$rtable subnet=$subnet
 route = create route cidr=0.0.0.0/0 gateway={vpc.gateway} table=$rtable
 ```
 
-The file contains _variables_ to store newly created resource to be referenced later. It also has holes to be filled in later on by your defaults or CLI prompting
+#### References
+
+Templates have variable assignment syntax to store mainly _references_ to newly created resource that can be referenced later.
+
+#### Holes
+
+Templates a simple `{}` syntax for value that will be filled in later by your predefined defaults or through CLI prompting.
 
 ## One-liner template command
 
