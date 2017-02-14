@@ -30,7 +30,9 @@ The `awless` CLI provides 2 ways of executing templates:
 
 ## Template file and syntax
 
-You can also load more complex templates combining multiple commands in a template file through the `awless run` command. For example, the following template file:
+You can also load more complex templates combining multiple commands in a template file through the `awless run` command. 
+
+For example, the following template file:
 
 ```
 subnet = create subnet cidr={subnet.cidr} vpc={subnet.vpc}
