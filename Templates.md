@@ -1,7 +1,8 @@
 # Templates
 
 `awless` writing operations to the cloud infrastructure relies on the concepts of *templates*.
-A template in `awless` describes a list of actions updating the cloud. For instance, this would be a one-liner template:
+
+A template in `awless` describes a list of actions interacting with the cloud. Here his a one-liner template for instance:
 
 ```
 create instance subnet=subnet-356d517f image=ami-70edb016 type=t2.micro
