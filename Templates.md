@@ -1,9 +1,18 @@
 # Templates
 
 `awless` writing operations to the cloud infrastructure relies on the concepts of *templates*.
-A template in `awless` describes a list of actions updating the cloud.
-It contains a list of required or extra *parameters* that will be provided by the template user.
-Parameters can be filled either by (1) command line `key=value` arguments, either by (2) config defaults, or by (3) questions that will be asked by the CLI, for missing required arguments.
+A template in `awless` describes a list of actions updating the cloud. For instance, this would be a one-liner template:
+
+```
+create instance subnet=subnet-356d517f image=ami-70edb016 type=t2.micro key=$keypair
+```
+
+This one line template contains an action `create` on an `entity` followed by a list of params. 
+
+Parameters can be either:
+- given directly through the command line as `key=value` arguments
+- filled transparently filled by your local config defaults (i.e: instance ami, instance type, etc...)
+- completed through dynamic CLI prompting for missing required arguments
 
 Under the hood, an `awless` template is parsed with a [parsing expression grammar](https://en.wikipedia.org/wiki/Parsing_expression_grammar) used to build an [abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) executed by an AWS cloud driver.
 
