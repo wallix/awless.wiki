@@ -30,19 +30,31 @@ The `awless` CLI provides 2 ways of executing templates:
 
         $ awless create instance name=my-instance
         $ awless delete subnet ...
+        $ awless stop instance id=i-6fg5h4j
 
 Here are some more examples of `awless` builtin template one-liners:
 
-- `awless create` allow to create a cloud resource (ex: instance, vpc, user, ssh keypair, routetable...). It may requires multiple parameters in order to create the resource.
-- `awless delete` allow to delete a cloud resource. It generally requires only the *id* of the resource to delete.
-- `awless update` allow to update a cloud resource property after its creation. It requires at least the *id* of the resource to update and to set the property to update.
-- `awless attach` allow to attach a cloud resource (for example, a volume) to another (for example an instance). It generally requires the *id* of those two cloud resources.
+- `awless create` allow to create a cloud resource (ex: instance, vpc, user, ssh keypair, routetable...)
+- `awless delete` allow to delete a cloud resource
+- `awless update` allow to update a cloud resource property after its creation
+- `awless attach` allow to attach a cloud resource (for example, a volume) to another (for example an instance)
 - `awless detach` allow to attach two attached cloud resources.
-- `awless start` allow to start a cloud resource (for example, an instance). It requires the *id* of the resource to start.
-- `awless stop` allow to stop a cloud resource (for example, an instance). It requires the *id* of the resource to stop.
+- `awless start` allow to start a cloud resource (for example, an instance)
+- `awless stop` allow to stop a cloud resource (for example, an instance)
 
 ## Template file
 
-`awless` can also load more complex templates combining multiple commands in a template file.
+You can also load more complex templates combining multiple commands in a template file through the `awless run` command. For example, the following template file:
+
+```
+subnet = create subnet cidr={subnet.cidr} vpc={subnet.vpc}
+create tags resource=$subnet Name={subnet.name}
+update subnet id=$subnet public-vms=true
+rtable = create routetable vpc={subnet.vpc}
+attach routetable id=$rtable subnet=$subnet
+route = create route cidr=0.0.0.0/0 gateway={vpc.gateway} table=$rtable
+```
+
+The file contains _variables_ to store newly created resource to be referenced later. It also has holes to be filled in later on by your defaults or CLI prompting
  
 
