@@ -58,12 +58,10 @@ When using the **@** syntax in templates you reference a resource by its name in
 
 ## One-liner template command
 
-Here are some more examples of `awless` builtin template one-liners:
+Using the `awless` CLI help you can get all the information on the execution of the builtin one-liner.
 
-- `awless create` allow to create a cloud resource (ex: instance, vpc, user, ssh keypair, routetable...)
-- `awless delete` allow to delete a cloud resource
-- `awless update` allow to update a cloud resource property after its creation
-- `awless attach` allow to attach a cloud resource (for example, a volume) to another (for example an instance)
-- `awless detach` allow to attach two attached cloud resources.
-- `awless start` allow to start a cloud resource (for example, an instance)
-- `awless stop` allow to stop a cloud resource (for example, an instance)
+        $ awless
+        $ awless -h                  # display all known template commands
+        $ awless create              # display help for create and on which resources it applies
+        $ awless stop                # display help for stop and on which resources it applies
+        $ awless start instance -h   # display required and extra paramaters for this command
