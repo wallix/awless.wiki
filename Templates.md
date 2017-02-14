@@ -43,11 +43,15 @@ route = create route cidr=0.0.0.0/0 gateway={vpc.gateway} table=$rtable
 
 #### References
 
-Templates have variable assignment syntax to store mainly _references_ to newly created resource that can be referenced later.
+Templates have variable assignment syntax to store mainly _references_ to newly created resource that can be referenced later using the **$** syntax
 
 #### Holes
 
-Templates a simple `{}` syntax for value that will be filled in later by your predefined defaults or through CLI prompting.
+Templates has simple **{}** syntax for value that will be filled in later by your predefined defaults or through CLI prompting.
+
+#### Aliases
+
+When using the **@** syntax in templates you reference a resource by its name instead of a cryptic id. Behind the scene, `awless` will resolve the id and use during execution.
 
 ## One-liner template command
 
