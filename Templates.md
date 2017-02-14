@@ -61,7 +61,7 @@ When using the **@** syntax in templates you reference a resource by its name in
 Using the `awless` CLI help you can get all the information on the execution of the builtin one-liner.
 
     $ awless
-    $ awless -h                  # display all known template commands
-    $ awless create              # display help for create and on which resources it applies
-    $ awless stop                # display help for stop and on which resources it applies
-    $ awless start instance -h   # display required and extra paramaters for this command
+    $ awless -h                  # show all known template commands
+    $ awless create              # show create help and on which resources it applies
+    $ awless stop                # show stop help and on which resources it applies
+    $ awless start instance -h   # show params info for this command
