@@ -7,7 +7,7 @@ A template in `awless` describes a list of actions updating the cloud. For insta
 create instance subnet=subnet-356d517f image=ami-70edb016 type=t2.micro
 ```
 
-This one line template contains an action _create_ on an _entity_ followed by a list of params. 
+This one line template contains an action **create** on an **entity** followed by a list of _params_. 
 
 Parameters can be either:
 - given directly through the command line as `key=value` arguments
@@ -20,7 +20,17 @@ Under the hood, an `awless` template is parsed with a [parsing expression gramma
 
 ## Commands
 
-`awless` provides multiple shortcut commands to edit the cloud infrastructure using templates:
+The `awless` CLI provides 2 ways of executing templates:
+1. `awless run` that takes as an argument the filepath of a template local file.
+
+    $ awless run ~/templates/create_infra.txt
+
+2. CLI template one-liner
+
+    $ awless create instance name=my-instance
+    $ awless delete subnet ...
+
+Here are some more examples of `awless` builtin template one-liners:
 
 - `awless create` allow to create a cloud resource (ex: instance, vpc, user, ssh keypair, routetable...). It may requires multiple parameters in order to create the resource.
 - `awless delete` allow to delete a cloud resource. It generally requires only the *id* of the resource to delete.
