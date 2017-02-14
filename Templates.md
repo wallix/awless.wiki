@@ -21,6 +21,7 @@ Under the hood, an `awless` template is parsed with a [parsing expression gramma
 ## Commands
 
 The `awless` CLI provides 2 ways of executing templates:
+
 1. `awless run` that takes as an argument the filepath of a template local file.
 
     $ awless run ~/templates/create_infra.txt
