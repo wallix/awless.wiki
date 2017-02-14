@@ -24,12 +24,12 @@ The `awless` CLI provides 2 ways of executing templates:
 
 1. `awless run` that takes as an argument the filepath of a template local file.
 
-    $ awless run ~/templates/create_infra.txt
+        $ awless run ~/templates/create_infra.txt
 
 2. CLI template one-liner
 
-    $ awless create instance name=my-instance
-    $ awless delete subnet ...
+        $ awless create instance name=my-instance
+        $ awless delete subnet ...
 
 Here are some more examples of `awless` builtin template one-liners:
 
