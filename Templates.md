@@ -16,10 +16,6 @@ Parameters can be either:
 
 Under the hood, an `awless` template is parsed with a [parsing expression grammar](https://en.wikipedia.org/wiki/Parsing_expression_grammar) in order to build an [abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree). Then the AST is traversed by a given cloud driver (i.e: AWS aws-sdk-go) to perform the action against the cloud
 
-`awless` templates are used with shortcut commands (for example, `awless create instance`) or by launching a template file with `awless run`.
-
-## Commands
-
 The `awless` CLI provides 2 ways of executing templates:
 
 1. `awless run` that takes as an argument the filepath of a template local file.
@@ -32,17 +28,7 @@ The `awless` CLI provides 2 ways of executing templates:
         $ awless delete subnet ...
         $ awless stop instance id=i-6fg5h4j
 
-Here are some more examples of `awless` builtin template one-liners:
-
-- `awless create` allow to create a cloud resource (ex: instance, vpc, user, ssh keypair, routetable...)
-- `awless delete` allow to delete a cloud resource
-- `awless update` allow to update a cloud resource property after its creation
-- `awless attach` allow to attach a cloud resource (for example, a volume) to another (for example an instance)
-- `awless detach` allow to attach two attached cloud resources.
-- `awless start` allow to start a cloud resource (for example, an instance)
-- `awless stop` allow to stop a cloud resource (for example, an instance)
-
-## Template file
+## Template file and syntax
 
 You can also load more complex templates combining multiple commands in a template file through the `awless run` command. For example, the following template file:
 
@@ -56,5 +42,15 @@ route = create route cidr=0.0.0.0/0 gateway={vpc.gateway} table=$rtable
 ```
 
 The file contains _variables_ to store newly created resource to be referenced later. It also has holes to be filled in later on by your defaults or CLI prompting
- 
 
+## One-liner template command
+
+Here are some more examples of `awless` builtin template one-liners:
+
+- `awless create` allow to create a cloud resource (ex: instance, vpc, user, ssh keypair, routetable...)
+- `awless delete` allow to delete a cloud resource
+- `awless update` allow to update a cloud resource property after its creation
+- `awless attach` allow to attach a cloud resource (for example, a volume) to another (for example an instance)
+- `awless detach` allow to attach two attached cloud resources.
+- `awless start` allow to start a cloud resource (for example, an instance)
+- `awless stop` allow to stop a cloud resource (for example, an instance)
