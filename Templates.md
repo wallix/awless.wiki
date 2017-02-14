@@ -58,7 +58,7 @@ When using the **@** syntax in templates you reference a resource by its name in
 
 ## One-liner template command
 
-Using the `awless` CLI help you can get all the information on the execution of the builtin one-liner.
+Using the `awless` CLI help you can get all the information on the execution of the builtin one-liners:
 
     $ awless
     $ awless -h                  # show all known template commands
