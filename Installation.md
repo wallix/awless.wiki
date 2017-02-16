@@ -6,7 +6,7 @@ Choose one of the following options:
 
 1. Download the latest `awless` executable (Windows/Linux/macOS) [from Github](https://github.com/wallix/awless/releases/latest)
 2. Build and install from the source with Go: Run `go get github.com/wallix/awless` (if `go` is already installed, on Windows/Linux/macOS)
-3. On macOS, use [homebrew](http://brew.sh):  `brew install awless`
+3. On macOS, use [homebrew](http://brew.sh):  `brew tap wallix/awless; brew install awless`
 
 ## Setup your AWS account with `awless`
 
