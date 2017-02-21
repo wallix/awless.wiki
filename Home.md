@@ -1,6 +1,9 @@
 Welcome to the `awless` wiki! 
 
-Check out our wiki summary links on the right hand menu: [Roadmap](https://github.com/wallix/awless/wiki/Roadmap), [Roadmap use cases](https://github.com/wallix/awless/wiki/Roadmap-Use-Cases), etc...
+- Take the `awless` [Tour](https://github.com/wallix/awless/wiki/Tour)
+- See [our roadmap](https://github.com/wallix/awless/wiki/Roadmap)
+
+Check out other wiki links on the right hand menu.
 
 Here is a video of a few awless commands:
 
