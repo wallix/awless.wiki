@@ -1,5 +1,7 @@
 This page explains the short to long-term roadmap for *awless* and complements [awless Issues](https://github.com/wallix/awless/issues).
 
+We also detail the [[Roadmap Use Cases]] in a separate page.
+
 # Support for more AWS services and more features for services already supported
 
 - Load balancing / Auto-scaling
