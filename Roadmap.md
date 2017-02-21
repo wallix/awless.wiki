@@ -20,4 +20,9 @@ Our current RDF implementation is [badwolf](https://github.com/google/badwolf) w
 
 awless also includes an easy-to-write template engine (vs. CloudFormation or TerraForm - which we also plan to integrate).
 
-Templates are based on a sound-language (which was prototyped in OCaml before being implemented in Go) that we plan to formalize and extend.
+[Templates](https://github.com/wallix/awless/wiki/Templates) are based on a sound-language (which was prototyped in OCaml before being implemented in Go) that we plan to formalize and extend:
+
+- support for selectors (including regular expressions)
+- support `for` and `foreach` loops
+
+After the template language matures, we plan to introduce *type checking* for templates, done locally in the awless CLI without performing any query to AWS (even a dry-run).
