@@ -9,9 +9,10 @@
 * [[Installation]]
 * [Building and testing](./Building)
 * [Setup Bash or Zsh autocomplete](./Setup-Autocomplete)
-* [Templates](./Templates)
+* [[Templates]]
 * [[Contributing]]
 
 ----
 
 * [[Roadmap]]
+* [[Roadmap-Use-Cases]]
