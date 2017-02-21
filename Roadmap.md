@@ -7,6 +7,7 @@ We also detail the [[Roadmap Use Cases]] in a separate page.
 - Load balancing / Auto-scaling
 - CodeDeploy integration
 - CloudFormation support
+- Simple Queue Service
 
 # Queries
 
