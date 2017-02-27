@@ -1,7 +1,7 @@
 Welcome to the `awless` wiki! 
 
-- Take the `awless` [Tour](https://github.com/wallix/awless/wiki/Tour)
-- Read the project [Roadmap](https://github.com/wallix/awless/wiki/Roadmap)
+- See the `awless` [[Examples]]
+- Read the project [[Roadmap]]
 
 Check out other wiki links on the right hand menu.
 
