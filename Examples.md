@@ -33,7 +33,7 @@ Create a storage object from a given local file with:
 
 If you want to upload it with a different name than its local filename:
 
-    awless create storageobject bucket=my-existing-bucket file=./todolist.txt name=todo.txt
+    awless create storageobject bucket=my-existing-bucket name=todo.txt file=./todolist.txt
 
 List your newly uploaded file:
 
