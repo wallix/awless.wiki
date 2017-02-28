@@ -31,6 +31,10 @@ Create a storage object from a given local file with:
 
     awless create storageobject bucket=my-existing-bucket file=./todolist.txt
 
-Then list your newly uploaded file:
+If you want to upload it with a different name than its local filename:
+
+    awless create storageobject bucket=my-existing-bucket file=./todolist.txt name=todo.txt
+
+List your newly uploaded file:
 
     awless ls storageobjects --filter bucketname=my-existing-bucket
