@@ -27,4 +27,10 @@ After a few seconds, you can connect to the instance by simply doing:
 
 ## Upload a local file to S3
 
-TODO
+Create a storage object from a given local file with:
+
+    awless create storageobject bucket=my-existing-bucket file=./todolist.txt
+
+Then list your newly uploaded file:
+
+    awless ls storageobjects --filter bucketname=my-existing-bucket
