@@ -18,7 +18,7 @@ You can run this template with
     awless run ./create_instance_ssh.awless
     
 Then fill the required parameters (*vpc* and *subnet* in which the instance should be created, instance *name*, keypair *name*).
-Note that the *subnet* must be *public* (`awless update subnet public-vms=true`) in order to be able to access to the new instance from the Internet.
+Note that the *subnet* must be *public* (`awless update subnet public=true`) in order to be able to access to the new instance from the Internet.
 
 When you validate the execution of the template, a new SSH key will be generated **locally** on your computer, and stored in `~/.awless/keys/keyname.pem`.
 After a few seconds, you can connect to the instance by simply doing:
