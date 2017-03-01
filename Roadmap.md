@@ -10,6 +10,7 @@ We also detail the [[Roadmap Use Cases]] in a separate page.
 - Simple Queue Service / SNS
 - RDS
 - DynamoDb
+- Lambda
 
 # Queries
 
