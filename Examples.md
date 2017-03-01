@@ -51,8 +51,16 @@ You can remove the association by reverting the previous action:
 
 or explicitly 
 
-    awless detach policy  user=jsmith arn=arn:aws:iam::aws:policy/AmazonEC2FullAccess
+    awless detach policy user=jsmith arn=arn:aws:iam::aws:policy/AmazonEC2FullAccess
 
 As well as a user you can define a policy for a group:
 
-    awless attach policy group=admin-sys arn=arn:aws:iam::aws:policy/AmazonEC2FullAccess
+    awless attach policy group=admins arn=arn:aws:iam::aws:policy/AmazonEC2FullAccess
+
+Add a user to a group via:
+
+    awless attach user name=jsmith group=admins
+
+Revert the action with `awless revert` or explicitly with:
+
+    awless detach user name=jsmith group=admins
