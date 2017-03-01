@@ -1,3 +1,43 @@
+## Attach/Detach policies, groups and users
+
+Define a policy for a user:
+
+    awless attach policy user=jsmith arn=arn:aws:iam::aws:policy/AmazonEC2FullAccess
+
+You can remove the association by reverting the previous action:
+
+    awless revert {execution_id}
+
+or explicitly 
+
+    awless detach policy user=jsmith arn=arn:aws:iam::aws:policy/AmazonEC2FullAccess
+
+As well as a user you can define a policy for a group:
+
+    awless attach policy group=admins arn=arn:aws:iam::aws:policy/AmazonEC2FullAccess
+
+Add a user to a group via:
+
+    awless attach user name=jsmith group=admins
+
+Revert the action with `awless revert` or explicitly with:
+
+    awless detach user name=jsmith group=admins
+## Upload a local file to S3
+
+Create a storage object from a given local file with:
+
+    awless create storageobject bucket=my-existing-bucket file=./todolist.txt
+
+If you want to upload it with a different name than its local filename:
+
+    awless create storageobject bucket=my-existing-bucket name=todo.txt file=./todolist.txt
+
+List your newly uploaded file:
+
+    awless ls storageobjects --filter bucketname=my-existing-bucket
+
+
 ## Create and SSH to instance with a locally generated keypair 
 
 To create the new instance we want to SSH in, we are going to use an `awless` [template](https://github.com/wallix/awless/wiki/Templates):
@@ -24,43 +64,3 @@ When you validate the execution of the template, a new SSH key will be generated
 After a few seconds, you can connect to the instance by simply doing:
 
     awless ssh @my-instance-name
-
-## Upload a local file to S3
-
-Create a storage object from a given local file with:
-
-    awless create storageobject bucket=my-existing-bucket file=./todolist.txt
-
-If you want to upload it with a different name than its local filename:
-
-    awless create storageobject bucket=my-existing-bucket name=todo.txt file=./todolist.txt
-
-List your newly uploaded file:
-
-    awless ls storageobjects --filter bucketname=my-existing-bucket
-
-## Attach/Detach policies, groups and users
-
-Define a policy for a user:
-
-    awless attach policy user=jsmith arn=arn:aws:iam::aws:policy/AmazonEC2FullAccess
-
-You can remove the association by reverting the previous action:
-
-    awless revert {execution_id}
-
-or explicitly 
-
-    awless detach policy user=jsmith arn=arn:aws:iam::aws:policy/AmazonEC2FullAccess
-
-As well as a user you can define a policy for a group:
-
-    awless attach policy group=admins arn=arn:aws:iam::aws:policy/AmazonEC2FullAccess
-
-Add a user to a group via:
-
-    awless attach user name=jsmith group=admins
-
-Revert the action with `awless revert` or explicitly with:
-
-    awless detach user name=jsmith group=admins
