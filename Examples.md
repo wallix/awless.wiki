@@ -38,3 +38,21 @@ If you want to upload it with a different name than its local filename:
 List your newly uploaded file:
 
     awless ls storageobjects --filter bucketname=my-existing-bucket
+
+## Attach/Detach policies, groups and users
+
+Define a policy for a user:
+
+    awless attach policy user=jsmith arn=arn:aws:iam::aws:policy/AmazonEC2FullAccess
+
+You can remove the association by reverting the previous action:
+
+    awless revert {execution_id}
+
+or explicitly 
+
+    awless detach policy  user=jsmith arn=arn:aws:iam::aws:policy/AmazonEC2FullAccess
+
+As well as a user you can define a policy for a group:
+
+    awless attach policy group=admin-sys arn=arn:aws:iam::aws:policy/AmazonEC2FullAccess
