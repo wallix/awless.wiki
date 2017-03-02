@@ -11,6 +11,7 @@ We also detail the [[Roadmap Use Cases]] in a separate page.
 - RDS
 - DynamoDb
 - Lambda
+- CloudTrail / CloudWatch
 
 # Queries
 
