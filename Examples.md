@@ -1,6 +1,6 @@
-* [Attach/Detach policies, groups and users](#attach/detach-policies-groups-and-users)
-* [Upload a local file to S3](#upload-a-local-file-to-S3)
-* [Create and SSH to instance with a locally generated keypair](#create-and-SSH-to-instance-with-a-locally-generated-keypair)
+* [Attach/Detach policies, groups and users](#attachdetach-policies-groups-and-users)
+* [Upload a local file to S3](#upload-a-local-file-to-s3)
+* [Create and SSH to instance with a locally generated keypair](#create-and-ssh-to-instance-with-a-locally-generated-keypair)
 
 ## Attach/Detach policies, groups and users
 
