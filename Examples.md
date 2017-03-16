@@ -74,4 +74,4 @@ On validation, a new SSH key is generated **locally** on your computer, and stor
 
 Wait at least one minute for your instance to boot, and connect to the instance using the useful `awless ssh`:
 
-    awless ssh @my-new-instance-name
+    awless ssh my-new-instance-name
