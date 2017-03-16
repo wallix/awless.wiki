@@ -72,6 +72,6 @@ keypair.name ? my-new-keyname
 
 On validation, a new SSH key is generated **locally** on your computer, and stored in `~/.awless/keys/my-new-keyname.pem`.
 
-Wait at least one minute for your instance to boot, and connect to the instance using the useful `awless ssh`:
+Wait at least one minute for your instance to boot, and connect to the instance using the useful `awless ssh` (i.e. which resolves the IP address, the keyname and the default AWS SSH user):
 
     awless ssh my-new-instance-name
