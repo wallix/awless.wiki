@@ -27,6 +27,7 @@ Add a user to a group via:
 Revert the action with `awless revert` or explicitly with:
 
     awless detach user name=jsmith group=admins
+
 ## Upload a local file to S3
 
 Create a storage object from a given local file with:
@@ -39,32 +40,35 @@ If you want to upload it with a different name than its local filename:
 
 List your newly uploaded file:
 
-    awless ls storageobjects --filter bucketname=my-existing-bucket
+    awless ls storageobjects --filter bucket=my-existing-bucket
 
 
 ## Create and SSH to instance with a locally generated keypair 
 
-To create the new instance we want to SSH in, we are going to use an `awless` [template](https://github.com/wallix/awless/wiki/Templates):
+To create the new instance we want to SSH in, we are going to use this existing `awless` [template](https://github.com/wallix/awless-templates/blob/master/create_instance_ssh.awls).
 
-    # Create a security group for the new instance
-    group = create securitygroup vpc={securitygroup.vpc} description={instance.name} name=ssh-from-internet
-    # Authorize accesses from the Internet to TCP 22 (SSH) in this security group
-    update securitygroup id=$group inbound=authorize protocol=tcp cidr=0.0.0.0/0 portrange=22
-    # Create a new keypair for this instance
-    keypair = create keypair name={keypair.name}
-    # Finally, create the instance in this security group with this keypair 
-    create instance subnet={instance.subnet} image={instance.image} type={instance.type} key=$keypair name={instance.name} count=1 group=$group 
+Let's run this remote template with `awless run`:
 
-You can find this template on the [awless-templates repository](https://github.com/wallix/awless-templates): https://github.com/wallix/awless-templates/blob/master/create_instance_ssh.awless
+`awless run https://raw.githubusercontent.com/wallix/awless-templates/master/create_instance_ssh.awls`
 
-You can run this template with
+You will prompted to fill in: 
 
-    awless run ./create_instance_ssh.awless
-    
-Then fill the required parameters (*vpc* and *subnet* in which the instance should be created, instance *name*, keypair *name*).
-Note that the *subnet* must be *public* (`awless update subnet public=true`) in order to be able to access to the new instance from the Internet.
+- your instance name
+- id or name of an existing subnet in which your instance should be provisioned (Note that the *subnet* must be *public* (`awless update subnet public=true`) in order to be able to access to the new instance from the Internet.)
+- the name of your locally generated RSA SSH key
+- the id or name of an existing VPC in which will be created the security group allowing to open TCP port 22 (for SSH)
 
-When you validate the execution of the template, a new SSH key will be generated **locally** on your computer, and stored in `~/.awless/keys/keyname.pem`.
+For instance, here is a prompt example, using aliases (i.e. name of resources prefixed with '@')
+
+```sh
+Please specify (Ctrl+C to quit):
+instance.name ? my-new-instance-name
+instance.subnet ? @my-existing-subnet
+keypair.name ? my-new-keyname
+instance.vpc ? @my-existing-vpc
+```
+
+When you validate the execution of the template, a new SSH key will be generated **locally** on your computer, and stored in `~/.awless/keys/my-new-keyname.pem`.
 After a few seconds, you can connect to the instance by simply doing:
 
-    awless ssh @my-instance-name
+    awless ssh @my-new-instance-name
