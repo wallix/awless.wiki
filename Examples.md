@@ -45,30 +45,33 @@ List your newly uploaded file:
 
 ## Create and SSH to instance with a locally generated keypair 
 
-To create the new instance we want to SSH in, we are going to use this existing `awless` [template](https://github.com/wallix/awless-templates/blob/master/create_instance_ssh.awls).
+To create the new instance we want to SSH in, we are going to use this existing `awless` [template](https://raw.githubusercontent.com/wallix/awless-templates/master/create_instance_ssh.awls).
 
 Let's run this remote template with `awless run`:
 
-`awless run https://raw.githubusercontent.com/wallix/awless-templates/master/create_instance_ssh.awls`
+```sh
+awless run https://raw.githubusercontent.com/wallix/awless-templates/master/create_instance_ssh.awls
+```
 
-You will prompted to fill in: 
+You will be prompted to fill in: 
 
-- your instance name
-- id or name of an existing subnet in which your instance should be provisioned (Note that the *subnet* must be *public* (`awless update subnet public=true`) in order to be able to access to the new instance from the Internet.)
+- your new instance name
+- id/name of an existing subnet in which your instance should be provisioned (Note that the *subnet* must be *public* (`awless update subnet public=true`) in order to be able to access to the new instance from the Internet.)
+- the id or name of an existing VPC in which will be created the security group allowing to open TCP port 22 (for SSH). It must contain the subnet which will contain the instance.
 - the name of your locally generated RSA SSH key
-- the id or name of an existing VPC in which will be created the security group allowing to open TCP port 22 (for SSH)
 
-For instance, here is a prompt example, using aliases (i.e. name of resources prefixed with '@')
+For instance, here is a prompt example. Note that we use here aliases (i.e. *name* of resources prefixed with '@')
 
 ```sh
 Please specify (Ctrl+C to quit):
 instance.name ? my-new-instance-name
 instance.subnet ? @my-existing-subnet
-keypair.name ? my-new-keyname
 instance.vpc ? @my-existing-vpc
+keypair.name ? my-new-keyname
 ```
 
-When you validate the execution of the template, a new SSH key will be generated **locally** on your computer, and stored in `~/.awless/keys/my-new-keyname.pem`.
-After a few seconds, you can connect to the instance by simply doing:
+On validation, a new SSH key is generated **locally** on your computer, and stored in `~/.awless/keys/my-new-keyname.pem`.
+
+Wait at least one minute for your instance to boot, and connect to the instance using the useful `awless ssh`:
 
     awless ssh @my-new-instance-name
