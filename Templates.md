@@ -15,7 +15,9 @@ Parameters can be either:
 - filled transparently by your local config defaults (i.e: instance ami, instance type, etc...)
 - completed through dynamic CLI prompting for missing required arguments
 
-Under the hood, an `awless` template is parsed with a [parsing expression grammar](https://en.wikipedia.org/wiki/Parsing_expression_grammar) in order to build an [abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree). Then the AST is traversed by a given cloud driver (i.e: AWS aws-sdk-go) to perform the action against the cloud
+Under the hood, an `awless` template is parsed with a [parsing expression grammar](https://en.wikipedia.org/wiki/Parsing_expression_grammar) in order to build an [abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree). 
+
+The template AST is then traversed, verified and dry-run against a given cloud driver (i.e: AWS aws-sdk-go) so that scripted actions against the cloud can be performed.
 
 The `awless` CLI provides 2 ways of executing templates:
 
