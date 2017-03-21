@@ -8,7 +8,7 @@ A template in `awless` describes a list of actions interacting with the cloud. H
 create instance subnet=subnet-356d517f image=ami-70edb016 type=t2.micro
 ```
 
-This one line template contains an action **create** on an entity **instance** followed by a list of _params_. 
+This one line template contains an action **create** on an entity **instance** followed by a list of `key=val` _params_. 
 
 Parameters can be either:
 - given directly through the command line as `key=value` arguments
