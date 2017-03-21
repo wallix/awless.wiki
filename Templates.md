@@ -19,13 +19,14 @@ Under the hood, an `awless` template is parsed with a [parsing expression gramma
 
 The template AST is then traversed, verified and dry-run(ed) against a given cloud driver (i.e: AWS aws-sdk-go) so that scripted actions against the cloud can be performed.
 
-The `awless` CLI provides 2 ways of executing templates:
+The `awless` CLI provides 2 main ways of executing templates:
 
-1. `awless run` that takes as an argument the filepath of a template local file.
+1. `awless run` which takes as an argument the path of a local or remote template file.
 
         $ awless run ~/templates/create_infra.awless
+        $ awless run https://raw.githubusercontent.com/wallix/awless-templates/...
 
-2. template one-liner
+2. template one-liners through built-in CLI action verbs
 
         $ awless create instance name=my-instance
         $ awless delete subnet ...
