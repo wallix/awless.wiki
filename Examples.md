@@ -8,7 +8,7 @@
 Define a AWS security group so that give access on port 22 to all IPs:
 
     sgroup = create securitygroup vpc={instance.vpc} description=ssh-access name=ssh-from-internet
-update securitygroup id=$sgroup inbound=authorize protocol=tcp cidr=0.0.0.0/0 portrange=22
+    update securitygroup id=$sgroup inbound=authorize protocol=tcp cidr=0.0.0.0/0 portrange=22
 
 Add this security group to an instance:
 
