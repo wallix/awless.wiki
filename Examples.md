@@ -1,4 +1,4 @@
-* [Provision an instance on launch from a gist](~provision-an-instance-on-launch-from-a-gist)
+* [Provision an instance on launch from a gist](#provision-an-instance-on-launch-from-a-gist)
 * [Attach/Detach security groups from instances](#attachdetach-security-groups-from-instances)
 * [Attach/Detach policies, groups and users](#attachdetach-policies-groups-and-users)
 * [Upload a local file to S3](#upload-a-local-file-to-s3)
