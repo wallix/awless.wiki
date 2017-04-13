@@ -1,21 +1,22 @@
+* [Attach/Detach security groups from instances](#attachdetach-security-groups-from-instances)
 * [Attach/Detach policies, groups and users](#attachdetach-policies-groups-and-users)
 * [Upload a local file to S3](#upload-a-local-file-to-s3)
 * [Create and SSH to instance with a locally generated keypair](#create-and-ssh-to-instance-with-a-locally-generated-keypair)
 
 ## Attach/Detach security groups from instances
 
-Define a security group so that you can access port 22:
+Define a AWS security group so that give access on port 22 to all IPs:
 
     sgroup = create securitygroup vpc={instance.vpc} description=ssh-access name=ssh-from-internet
 update securitygroup id=$sgroup inbound=authorize protocol=tcp cidr=0.0.0.0/0 portrange=22
 
 Add this security group to an instance:
 
-attach securitygroup id=@ssh-from-internet instance=@my-instance
+    attach securitygroup id=@ssh-from-internet instance=@my-instance
 
 Detach it:
 
-detach securitygroup id=@ssh-from-internet instance=@my-instance
+    detach securitygroup id=@ssh-from-internet instance=@my-instance
 
 ## Attach/Detach policies, groups and users
 
