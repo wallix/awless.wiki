@@ -30,9 +30,9 @@ Revert the action with `awless revert` or explicitly with:
 
 ## Upload a local file to S3
 
-Create a storage object from a given local file with:
+Create a s3 object from a given local file with:
 
-    awless create storageobject bucket=my-existing-bucket file=./todolist.txt
+    awless create s3object bucket=my-existing-bucket file=./todolist.txt
 
 If you want to upload it with a different name than its local filename:
 
@@ -67,7 +67,7 @@ Please specify (Ctrl+C to quit):
 instance.name ? my-new-instance-name
 instance.subnet ? @my-existing-subnet
 instance.vpc ? @my-existing-vpc
-key.name ? my-new-keyname
+keypair.name ? my-new-keyname
 ```
 
 On validation, a new SSH key is generated **locally** on your computer, and stored in `~/.awless/keys/my-new-keyname.pem`.
