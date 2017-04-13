@@ -1,7 +1,22 @@
+* [Provision an instance on launch from a gist](~provision-an-instance-on-launch-from-a-gist)
 * [Attach/Detach security groups from instances](#attachdetach-security-groups-from-instances)
 * [Attach/Detach policies, groups and users](#attachdetach-policies-groups-and-users)
 * [Upload a local file to S3](#upload-a-local-file-to-s3)
 * [Create and SSH to instance with a locally generated keypair](#create-and-ssh-to-instance-with-a-locally-generated-keypair)
+
+## Provision an instance on launch from a gist
+
+With a `create instance` one-liner you can use the `userdata` param to fetch either the data from a local file or from a http link:
+
+    create instance name=my_machine image=ami-3f1bd150 keypair={keypair.name} subnet={main.subnet} securitygroup={securitygroup} userdata=https://gist.github.com/simcap/360dffae4c6d76ab0e89621dd824a244
+
+Or to provision from a local file:
+
+    create instance name=my_machine image=ami-3f1bd150 keypair={keypair.name} subnet={main.subnet} securitygroup={securitygroup} userdata=./launchinstance.sh
+
+
+
+
 
 ## Attach/Detach security groups from instances
 
