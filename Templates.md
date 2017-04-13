@@ -40,8 +40,7 @@ For example, the following template file:
 
 ```
 stop instance id=@my-instance
-subnet = create subnet cidr={subnet.cidr} vpc={subnet.vpc}
-create tags resource=$subnet Name={subnet.name}
+subnet = create subnet cidr={subnet.cidr} vpc={subnet.vpc} name={subnet.name}
 update subnet id=$subnet public-vms=true
 rtable = create routetable vpc={subnet.vpc}
 attach routetable id=$rtable subnet=$subnet
@@ -54,7 +53,7 @@ Templates have variable assignment syntax to store mainly _references_ to newly 
 
 #### Holes
 
-Templates has simple **{}** syntax for value that will be filled in later by your predefined defaults or through CLI prompting.
+Templates have a simple **{}** syntax for value that will be filled in later by your predefined defaults or through CLI prompting.
 
 #### Aliases
 
