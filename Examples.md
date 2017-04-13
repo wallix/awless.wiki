@@ -36,21 +36,21 @@ Create a storage object from a given local file with:
 
 If you want to upload it with a different name than its local filename:
 
-    awless create storageobject bucket=my-existing-bucket name=todo.txt file=./todolist.txt
+    awless create s3object bucket=my-existing-bucket name=todo.txt file=./todolist.txt
 
 List your newly uploaded file:
 
-    awless ls storageobjects --filter bucket=my-existing-bucket
+    awless ls s3objects --filter bucket=my-existing-bucket
 
 
 ## Create and SSH to instance with a locally generated keypair 
 
 To create the new instance we want to SSH in, we are going to use this existing `awless` [template](https://raw.githubusercontent.com/wallix/awless-templates/master/create_instance_ssh.awls).
 
-Let's run this remote template with `awless run`:
+Let's run this remote template from default repository (`repo:`) with `awless run`:
 
 ```sh
-awless run https://raw.githubusercontent.com/wallix/awless-templates/master/create_instance_ssh.awls
+awless run repo:create_instance_ssh
 ```
 
 You will be prompted to fill in: 
@@ -67,7 +67,7 @@ Please specify (Ctrl+C to quit):
 instance.name ? my-new-instance-name
 instance.subnet ? @my-existing-subnet
 instance.vpc ? @my-existing-vpc
-keypair.name ? my-new-keyname
+key.name ? my-new-keyname
 ```
 
 On validation, a new SSH key is generated **locally** on your computer, and stored in `~/.awless/keys/my-new-keyname.pem`.
