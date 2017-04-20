@@ -1,4 +1,4 @@
-Although existing templates that serves as examples as well can be found on the [awless templates](https://github.com/wallix/awless-templates) repo, following are some walk through examples.
+Although existing templates that serves as examples as well can be found on the [awless templates](https://github.com/wallix/awless-templates) repo, following are some *walk through examples of one-liners*.
 
 * [Provision an instance on launch from a gist](#provision-an-instance-on-launch-from-a-gist)
 * [Attach/Detach security groups from instances](#attachdetach-security-groups-from-instances)
