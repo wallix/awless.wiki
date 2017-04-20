@@ -76,12 +76,12 @@ List your newly uploaded file:
 
 ## Create and SSH to instance with a locally generated keypair 
 
-To create the new instance we want to SSH in, we are going to use this existing `awless` [template](https://raw.githubusercontent.com/wallix/awless-templates/master/create_instance_ssh.awls).
+To create the new instance we want to SSH in, we are going to use this existing `awless` [template](https://raw.githubusercontent.com/wallix/awless-templates/master/instance_ssh.aws).
 
 Let's run this remote template from default repository (`repo:`) with `awless run`:
 
 ```sh
-awless run repo:create_instance_ssh
+awless run repo:instance_ssh
 ```
 
 You will be prompted to fill in: 
