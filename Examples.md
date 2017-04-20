@@ -1,3 +1,5 @@
+Although existing templates that serves as examples as well can be found on the [awless templates](https://github.com/wallix/awless-templates) repo, following are some walk through examples.
+
 * [Provision an instance on launch from a gist](#provision-an-instance-on-launch-from-a-gist)
 * [Attach/Detach security groups from instances](#attachdetach-security-groups-from-instances)
 * [Attach/Detach policies, groups and users](#attachdetach-policies-groups-and-users)
