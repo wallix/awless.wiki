@@ -1,7 +1,8 @@
-Although existing templates that serves as examples as well can be found on the [awless templates](https://github.com/wallix/awless-templates) repo, following are some *walk through examples of one-liners*.
+Although existing templates that serves as examples as well can be found on the [awless templates](https://github.com/wallix/awless-templates) repo, following are some *walk through examples of one-liners or short ones*.
 
 * [Provision an instance on launch from a gist](#provision-an-instance-on-launch-from-a-gist)
 * [Attach/Detach security groups from instances](#attachdetach-security-groups-from-instances)
+* [Create a security group to SSH from your IP only](#create-a-security-group-to-SSH-from-your-IP-only)
 * [Attach/Detach policies, groups and users](#attachdetach-policies-groups-and-users)
 * [Upload a local file to S3](#upload-a-local-file-to-s3)
 * [Create and SSH to instance with a locally generated keypair](#create-and-ssh-to-instance-with-a-locally-generated-keypair)
@@ -15,8 +16,6 @@ With a `create instance` one-liner you can use the `userdata` param to fetch eit
 Or to provision from a local file:
 
     create instance name=my_machine image=ami-3f1bd150 keypair={keypair.name} subnet={main.subnet} securitygroup={securitygroup} userdata=./launchinstance.sh
-
-
 
 
 
@@ -34,6 +33,14 @@ Add this security group to an instance:
 Detach it:
 
     detach securitygroup id=@ssh-from-internet instance=@my-instance
+
+## Create a security group to SSH from your IP only
+
+By running to one-liners form the command line, the security group created will give access only to your IP on port 22:
+
+    $ awless create securitygroup vpc={instance.vpc} description=ssh-from-my-ip-only name=ssh-from-my-ip
+    $ awless update securitygroup id=ID_FROM_ABOVE inbound=authorize protocol=tcp cidr=$(awless whoami --ip-only)/32 portrange=22
+
 
 ## Attach/Detach policies, groups and users
 
