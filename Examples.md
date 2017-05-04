@@ -2,7 +2,7 @@ Although existing templates that serves as examples as well can be found on the 
 
 * [Provision an instance on launch from a gist](#provision-an-instance-on-launch-from-a-gist)
 * [Attach/Detach security groups from instances](#attachdetach-security-groups-from-instances)
-* [Create a security group to SSH from your IP only](#create-a-security-group-to-SSH-from-your-IP-only)
+* [Create a security group to SSH from your IP only](#create-a-security-group-to-ssh-from-your-ip-only)
 * [Attach/Detach policies, groups and users](#attachdetach-policies-groups-and-users)
 * [Upload a local file to S3](#upload-a-local-file-to-s3)
 * [Create and SSH to instance with a locally generated keypair](#create-and-ssh-to-instance-with-a-locally-generated-keypair)
