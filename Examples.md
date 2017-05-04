@@ -36,10 +36,10 @@ Detach it:
 
 ## Create a security group to SSH from your IP only
 
-By running to one-liners form the command line, the security group created will give access only to your IP on port 22:
+By running to one-liners form the command line, the security group created will give access only to your IP on port 22. Note `awless` will prompt you and help you with autocomplete on your VPC id and the new security group ID
 
-    $ awless create securitygroup vpc={instance.vpc} description=ssh-from-my-ip-only name=ssh-from-my-ip
-    $ awless update securitygroup id=ID_FROM_ABOVE inbound=authorize protocol=tcp cidr=$(awless whoami --ip-only)/32 portrange=22
+    $ awless create securitygroup description=ssh-from-my-ip-only name=ssh-from-my-ip
+    $ awless update securitygroup inbound=authorize protocol=tcp cidr=$(awless whoami --ip-only)/32 portrange=22
 
 
 ## Attach/Detach policies, groups and users
