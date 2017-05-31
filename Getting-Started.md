@@ -1,3 +1,5 @@
+This document will guide you through a tour of awless features.
+
 ## Setup your AWS account with `awless`
 
 You basically need your `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` exported in your environment.
