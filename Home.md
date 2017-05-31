@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/wiki/wallix/awless/jpg/term.jpg" alt="terminal icon"> Welcome to the `awless` wiki! 
+<img src="https://raw.githubusercontent.com/wiki/wallix/awless/jpg/term.jpg" alt="terminal icon" width="48"> Welcome to the `awless` wiki! 
 
 - See the `awless` [[Examples]]
 - Read the project [[Roadmap]]
