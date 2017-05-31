@@ -3,7 +3,6 @@ This document will guide you through a tour of awless features:
 - [Setup your AWS account with `awless`](#setup-your-aws-account-with--awless-)
 - [Changing AWS region or profile](#changing-aws-region-or-profile)
 - [Setup shell autocompletion](#setup-shell-autocompletion)
-- [Disclaimer](#disclaimer)
 - [First `awless` commands](#first--awless--commands)
   * [Listing resources](#listing-resources)
   * [Listing and filtering via properties](#listing-and-filtering-via-properties)
@@ -43,10 +42,6 @@ At runtime, *the latests overwrite the previous ones*. For example, the `AWS_DEF
 Awless has commands, subcommands and flag completion. It becomes really useful for CRUD oneliner when managing resources for example.
 
 Read the wiki page for setting autocompletion for [bash](https://github.com/wallix/awless/wiki/Setup-Autocomplete#bash) or [zsh](https://github.com/wallix/awless/wiki/Setup-Autocomplete#zsh).
-
-## Disclaimer
-
-Awless allows for easy resource creation with your cloud provider; we will not be responsible for any cloud costs incurred (even if you create a million instances using awless templates).
 
 ## First `awless` commands
 
