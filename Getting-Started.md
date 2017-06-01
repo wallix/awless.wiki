@@ -9,7 +9,7 @@ This document will guide you through a tour of awless features:
   * [Listing and filtering via tags](#listing-and-filtering-via-tags)
   * [Showing resources](#showing-resources)
   * [Creating, Updating and Deleting resources](#creating-updating-and-deleting-resources)
-  * [Log & revert executed template commands](#log-revert-executed-template-commands)
+  * [Log and revert template commands](#log-and-revert-template-commands)
   * [Sync](#sync)
   * [Smart SSH](#smart-ssh)
   * [Resolving AMIs identifier](#resolving-amis-identifier)
