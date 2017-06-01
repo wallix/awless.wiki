@@ -7,6 +7,7 @@
 ### User Manual
 
 * [[Installation]]
+* [[Getting Started]]
 * [Building and testing](./Building)
 * [Setup Bash or Zsh autocomplete](./Setup-Autocomplete)
 * [[Templates]]
