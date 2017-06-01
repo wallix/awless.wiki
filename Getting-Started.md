@@ -252,7 +252,7 @@ awless ssh my-instance --print-config >> ~/.ssh/config
 awless ssh my-instance --print-cli
 ```
 
-### Resolving AMIs identifier (`awless search images`)
+### Resolving AMIs identifier
 
 Amazon Machine Image are region specific. It sometimes becomes impractical to resolve dynamically a specific image distribution or architecture.
 
