@@ -129,7 +129,7 @@ awless show admin-user --local
 
 Basically `awless show` try to maximize the info nicely on your terminal for a given resource
 
-### Creating, Updating and Deleting resources
+### Creating, updating and deleting resources
 
 `awless` provides a powerful template system to interact with cloud infrastructures.
 
@@ -175,7 +175,7 @@ awless run http://mydomain.com/mytemplate.aws # from a remote url
 
 Also more info on the design of the templates at [Templates (wiki)](https://github.com/wallix/awless/wiki/Templates).
 
-### Log & revert executed template commands
+### Log and revert template commands
 
 To list a detailed account of the last actions you have run on your cloud:
 
@@ -222,7 +222,7 @@ awless config set aws.infra.targetgroup.sync false
 awless config set aws.infra.listener.sync false 
 ```
 
-### SSH
+### Smart SSH
 
 `awless ssh` provides an easy way to connect via [SSH](https://en.wikipedia.org/wiki/Secure_Shell) to an instance via its name, without needing either the AWS ID, public IP, key name nor account username.
 
