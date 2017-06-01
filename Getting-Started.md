@@ -1,9 +1,9 @@
 This document will guide you through a tour of awless features:
 
-- [Setup your AWS account with `awless`](#setup-your-aws-account-with--awless-)
+- [Setup your AWS account with `awless`](#setup-your-aws-account-with-awless)
 - [Changing AWS region or profile](#changing-aws-region-or-profile)
 - [Setup shell autocompletion](#setup-shell-autocompletion)
-- [First `awless` commands](#first--awless--commands)
+- [First `awless` commands](#first-awless-commands)
   * [Listing resources](#listing-resources)
   * [Listing and filtering via properties](#listing-and-filtering-via-properties)
   * [Listing and filtering via tags](#listing-and-filtering-via-tags)
@@ -12,7 +12,7 @@ This document will guide you through a tour of awless features:
   * [Log & revert executed template commands](#log---revert-executed-template-commands)
   * [Sync](#sync)
   * [SSH](#ssh)
-  * [Resolving AMIs identifier (`awless search images`)](#resolving-amis-identifier---awless-search-images--)
+  * [Resolving AMIs identifier (`awless search images`)](#resolving-amis-identifier-awless-search-images-)
   * [Aliasing](#aliasing)
   * [Inspectors](#inspectors)
 
