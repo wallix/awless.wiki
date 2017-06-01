@@ -1,5 +1,6 @@
 <img src="https://raw.githubusercontent.com/wiki/wallix/awless/jpg/term.jpg" alt="terminal icon" width="48"> Welcome to the `awless` wiki! 
 
+- [[Getting Started]] with `awless`
 - See the `awless` [[Examples]]
 - Read the project [[Roadmap]]
 
