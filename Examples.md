@@ -21,6 +21,8 @@ Or to provision from a local file:
 
 ## Attach/Detach security groups from instances
 
+(Note that usually you would specify the security group of an instances during instance creation)
+
 Define a AWS security group so that give access on port 22 to all IPs:
 
     sgroup = create securitygroup vpc={instance.vpc} description=ssh-access name=ssh-from-internet
