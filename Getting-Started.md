@@ -86,7 +86,7 @@ awless list instances --filter "private ip"=127.0.0.1
 For instance, you could list all storage objects in a given bucket using only local data with:
 
 ```sh
-awless --local ls s3objects --filter bucketname=pdf-bucket 
+awless --local ls s3objects --filter name=pdf-bucket 
 ```
 
 Note that filters:
