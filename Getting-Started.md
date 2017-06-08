@@ -22,26 +22,26 @@ You basically need your `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` exported
 
 If you have previously used `aws` CLI or `aws-shell`, you don't need to do anything! Your credentials will be automatically loaded by `awless` from the `~/.aws/credentials` folder.
 
-Otherwise, get your AWS credentials from [IAM console](https://console.aws.amazon.com/iam/home?#home).
+Otherwise, get your AWS credentials from the [IAM console](https://console.aws.amazon.com/iam/home?#home).
 Then, you can download and store them to `~/.aws/credentials` (Unix) or `%UserProfile%\.aws\credentials` (Windows).
 
 For more options, see [Installation (wiki)](https://github.com/wallix/awless/wiki/Installation#setup-your-aws-account-with-awless).
 
 ## Changing AWS region or profile
 
-There is 3 ways to customize the AWS region/profile used in `awless`:
+There are 3 ways to customize the AWS region/profile used in `awless`:
 
 1. `awless` config: `aws.region`/`aws.profile`. Ex: `awless config set aws.region eu-west-1`
 2. AWS env variables: `AWS_DEFAULT_REGION`/`AWS_DEFAULT_PROFILE`
 3. Global flags: `--aws-region`, `--aws-profile` (or their equivalent shortcuts `-r`, `-p`). Ex: `awless list subnets -v --aws-region eu-west-1` (Note: `-v` verbose flag displays region and profile)
 
-At runtime, *the latests overwrite the previous ones*. For example, the `AWS_DEFAULT_REGION` env variable takes precedence over `awless` config key. Similarly, the `--aws-region` flag takes precedence over `AWS_DEFAULT_REGION` and `awless` config key.
+At runtime, *the latest ones overwrite the previous ones*. For example, the `AWS_DEFAULT_REGION` env variable takes precedence over the `awless` config key. Similarly, the `--aws-region` flag takes precedence over `AWS_DEFAULT_REGION` and the `awless` config key.
 
 ## Setup shell autocompletion
 
-Awless has commands, subcommands and flag completion. It becomes really useful for CRUD oneliner when managing resources for example.
+Awless has commands, subcommands and flag completion. It becomes really useful for CRUD one-liners when managing resources, for example.
 
-Read the wiki page for setting autocompletion for [bash](https://github.com/wallix/awless/wiki/Setup-Autocomplete#bash) or [zsh](https://github.com/wallix/awless/wiki/Setup-Autocomplete#zsh).
+Read the wiki page for setting up autocompletion for [bash](https://github.com/wallix/awless/wiki/Setup-Autocomplete#bash) or [zsh](https://github.com/wallix/awless/wiki/Setup-Autocomplete#zsh).
 
 ## First `awless` commands
 
@@ -71,7 +71,7 @@ Use `awless list`, `awless list -h` or `awless help list` to see all resources t
 
 ### Listing and filtering via properties
 
-When dealing with long lists of resources you can filter by property with the `--filter` flag as such:
+When dealing with long lists of resources you can filter by property with the `--filter` flag like this:
 
 ```sh
 awless list volumes --filter state=in-use --filter type=gp2
@@ -79,7 +79,7 @@ awless list volumes --filter state=in-use --filter type=gp2
 # or with a csv notation
 awless list instances --filter state=running,type=t2.micro 
 
-# when dealing with name with spaces use
+# when dealing with a name with spaces use double quotes
 awless list instances --filter "private ip"=127.0.0.1
 ```
     
@@ -111,7 +111,7 @@ Note that tags:
 
 ### Showing resources
 
-`awless show` is quite useful to get a good overview on a resource and to show where its stands in your cloud.
+`awless show` is quite useful to get a good overview on a resource and to show where it stands in your cloud.
 
 The show command needs only one arg which is a reference to a resource. It first searches the resource by **id**. If found it stops. Otherwise it looks up by **name** and then **arn**. To force a lookup by **name** prefix the reference with a '@'.
 
@@ -127,7 +127,7 @@ awless show @my-bucket
 awless show admin-user --local  
 ```
 
-Basically `awless show` try to maximize the info nicely on your terminal for a given resource
+Basically `awless show` tries to maximize the info nicely on your terminal for a given resource.
 
 ### Creating, updating and deleting resources
 
@@ -159,10 +159,9 @@ You can also run an `awless` template from a predefined template file with:
 awless run awless-templates/create_instance_ssh.aws
 ```
 
-In each case, the CLI guide you through any running of a template (file template or one-liner) so you always have the chance to confirm or quit.
+In each case, the CLI guides you through any running of a template (file template or one-liner) so you always have the opportunity to confirm or quit.
 
 For instance, you will get **id/name autocompletion** to fill in any missing info.
-
 
 Note that you can get inspired with our **in progress** [repo of pre-existing templates](https://github.com/wallix/awless-templates)
 
@@ -173,7 +172,7 @@ awless run repo:create_instance_ssh.aws       # from official awless repo
 awless run http://mydomain.com/mytemplate.aws # from a remote url
 ```
 
-Also more info on the design of the templates at [Templates (wiki)](https://github.com/wallix/awless/wiki/Templates).
+Also more info on the design of the templates is at [Templates (wiki)](https://github.com/wallix/awless/wiki/Templates).
 
 ### Log and revert template commands
 
@@ -189,25 +188,25 @@ Each `awless` command that changes the cloud infrastructure is associated with a
 awless revert 01B89ZY529E5D7WKDTQHFC0RPA
 ```
 
-The CLI guide you through a revert action and you have the chance to confirm or quit.
+The CLI will guide you through a revert action and you will have the chance to confirm or quit.
 
 ### Sync
 
-`awless` syncs automatically (_autosync_) the remote cloud resources locally as RDF graphs.
+`awless` automatically syncs (_autosync_) the remote cloud resources locally as RDF graphs.
 
-Basically the autosync runs after resources creation, deletion and before you want to explore resources (`awless show`)
+Basically the autosync runs after resource creation, deletion and before you want to explore resources (`awless show`)
 
-More precisely, the sync automically runs:
+More precisely, the sync automatically runs:
 
 - **post** the `awless run` command
 - **post** the template one-liners `awless create`, `awless delete`, etc. 
 - **pre** the `awless show` command
 
-You can disable the autosync with `awless config set autosync false`
+You can disable autosync with `awless config set autosync false`
 
 You can also manually run a sync with `awless sync`. The command output will show in details what has been done.
 
-Note that you can configure the sync per services and per resources. For example:
+Note that you can configure the sync per service and per resource. For example:
 
 ```sh
 # disable sync for queue service (sqs) entirely
@@ -224,11 +223,11 @@ awless config set aws.infra.listener.sync false
 
 ### Smart SSH
 
-`awless ssh` provides an easy way to connect via [SSH](https://en.wikipedia.org/wiki/Secure_Shell) to an instance via its name, without needing either the AWS ID, public IP, key name nor account username.
+`awless ssh` provides an easy way to connect via [SSH](https://en.wikipedia.org/wiki/Secure_Shell) to an instance via its name, without needing either the AWS ID, public IP, key name, or account username.
 
-If your local host has a SSH client installed, `awless` will use it to connect. Otherwise, it falls back on an the Golang embedded SSH client (ex: some Windows machines or minimalistic cloud instances that pilot `awless`).
+If your local host has a SSH client installed, `awless` will use it to connect. Otherwise, it falls back on the Golang embedded SSH client (ex: some Windows machines or minimalistic cloud instances that pilot `awless`).
 
-Connecting to an instance through SSH the key and default SSH user are deduced automatically by `awless`. 
+When connecting to an instance through SSH the key and default SSH user are deduced automatically by `awless`. 
 
 So you can simply and directly ssh to an instance with:
 
@@ -244,7 +243,7 @@ awless ssh ubuntu@i-abcd1234
 awless ssh -i ~/.ssh/mykey ubuntu@i-abcd1234
 ```
 
-Useful as well, you can also print the SSH config or SSH CLI for any valid instances with:
+Also useful, you can print the SSH config or SSH CLI for any valid instances with:
 
 ```
 awless ssh my-instance --print-config >> ~/.ssh/config
@@ -254,13 +253,13 @@ awless ssh my-instance --print-cli
 
 ### Resolving AMIs identifier
 
-Amazon Machine Image are region specific. It sometimes becomes impractical to resolve dynamically a specific image distribution or architecture.
+Amazon Machine Images are region specific. It sometimes becomes impractical to dynamically resolve a specific image distribution or architecture.
 
-To alleviate the issue, the command `awless search images -h` fetches **bares & public & available** AMIs info as JSON against a specific image query.
+To alleviate this issue, the command `awless search images -h` fetches **bares & public & available** AMIs info as JSON against a specific image query.
 
-It is mostly used to render some templates that needs AMI specification agnostic if the region.
+It is mostly used to render some templates that need to be AMI-specification-agnostic in the region.
 
-The command uses a simple image query string that will be resolve against you current region (i.e. the one from your current CLI session). The image query string format is as follow:
+The command uses a simple image query string that will be resolved against your current region (i.e. the one from your current CLI session). The image query string format is as follows:
 
     owner:distro:variant:arch:virtualization:store
 
@@ -268,6 +267,7 @@ With this format:
 
 - only the *owner* field is mandatory. 
 - *owner* value has to be from the list of supported ones (ex: canonical, redhat, debian, amazonlinux, suselinux, microsoftserver). 
+
 Run the help on the command to know exactly which owners are supported.
 
 Here are some usage examples:
@@ -279,14 +279,14 @@ awless search images canonical
 # output the unique AMI id (latest sorted by AMIs creation date) on Ubuntu Trusty 
 awless search images canonical::trusty  --id-only  
 
-# output all the AMIs id of RedHat 6.8 distribution
+# output all the AMI ids of RedHat 6.8 distribution
 awless search images redhat::6.8  --ids-only  
 
-# output all AMIs id for debian with a back storage of instance-store (i.e. not ebs but transient AWS instance storage) 
+# output all AMI ids for debian with a storage type of instance-store (i.e. not ebs but transient AWS instance storage) 
 awless search images debian:::::instance-store --ids-only
 ```
 
-When you want to create instance with a specific distribution and you want your template to be valid accroos region, you can do:
+When you want to create instance with a specific distribution and you want your template to be valid across regions, you can do:
 
 ```sh
 awless create instance type=t2.macro image=$(awless search images redhat::7.3 --id-only)
@@ -294,7 +294,7 @@ awless create instance type=t2.macro image=$(awless search images redhat::7.3 --
 
 ### Aliasing
 
-When it makes sense we provide the concept of *alias*. Cloud resources ids can be a bit cryptic. An alias is just an already existing name of a resource. Given a alias we resolve the proper resource id. For instance:
+When it makes sense we provide the concept of *alias*. Cloud resources ids can be a bit cryptic. An alias is just an already existing name of a resource. Given an alias we resolve the proper resource id. For instance:
 
 ```sh
 awless ssh my-instance         # ssh to the instance by name. awless resolves its id
@@ -313,7 +313,7 @@ type Inspector interface {
 }
 ```
 
-Using `awless` cloud resources local synchronisation functionality, you can analyse your data offline (i.e: on your local graphs). There are some builtin inspectors that serve as examples: `pricer`, `bucket_sizer`, `port_scanner`, etc...
+Using `awless` cloud resources local synchronisation functionality, you can analyse your data offline (i.e: on your local graphs). There are some built-in inspectors that serve as examples: `pricer`, `bucket_sizer`, `port_scanner`, etc...
 
 For example, you would run the `bucket_sizer` inspector with:
 
@@ -328,4 +328,4 @@ fouth-bucket        1000         0.0077 Gb
                                  3.5059 Gb
 ```
 
-Note that - as a upcoming feature - using the local infrastructure snapshots (automatically synced), we will be able to run inspectors through time very fast (i.e: all done locally)! For instance, in this case you would see the evolution of your bucket sizing!
+Note that - as a upcoming feature - using the local infrastructure snapshots (automatically synced), we will be able to run inspectors through time very fast (i.e: all done locally)! For instance, in this case you would see your bucket sizing evolve!
