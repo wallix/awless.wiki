@@ -61,11 +61,14 @@ awless ls roles --sort name,id
 awless ls vpcs --format=json
 ```
 
-Listing resources by default performs queries directly to AWS. If you want, you can also query the local snapshot:
+Listing resources by default performs queries directly to AWS. 
+
+On your first install of awless, the cloud resources (for which you have AWS read access) were synchronized locally. So if you want, you can also query offline this local snapshot by adding the `--local` flag:
 
 ```sh
 awless list subnets --local
 ```
+(You can get more info on how the sync operates behind the scene in the sync section of this documentation)
 
 Use `awless list`, `awless list -h` or `awless help list` to see all resources that can be listed.
 
