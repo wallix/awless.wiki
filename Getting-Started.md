@@ -201,13 +201,16 @@ Basically the autosync runs after resource creation, deletion and before you wan
 
 More precisely, the sync automatically runs:
 
+- **post** `awless` first install
 - **post** the `awless run` command
 - **post** the template one-liners `awless create`, `awless delete`, etc. 
 - **pre** the `awless show` command
 
+**Note that the sync is not running during the listing of resources.**
+
 You can disable autosync with `awless config set autosync false`
 
-You can also manually run a sync with `awless sync`. The command output will show in details what has been done.
+You can also manually run a sync with `awless sync`. The command output will show in details what has been done. Add the `-e` extra verbose flag to see what it is doing behind the scenes.
 
 Note that you can configure the sync per service and per resource. For example:
 
