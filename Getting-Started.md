@@ -18,12 +18,17 @@ This document will guide you through a tour of awless features:
 
 ## Setup your AWS account with `awless`
 
-You basically need your `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` exported in your environment.
+If you have no prior set up (AWS, ...) and nothing in your env, you can just run an awless command:
 
-If you have previously used `aws` CLI or `aws-shell`, you don't need to do anything! Your credentials will be automatically loaded by `awless` from the `~/.aws/credentials` folder.
+```sh
+awless list vpcs
+```
 
-Otherwise, get your AWS credentials from the [IAM console](https://console.aws.amazon.com/iam/home?#home).
-Then, you can download and store them to `~/.aws/credentials` (Unix) or `%UserProfile%\.aws\credentials` (Windows).
+`awless` will detect a first install. It will take care of the configuration, prompting you for your tokens `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` and region. Your can get them from the [IAM console](https://console.aws.amazon.com/iam/home?#home).
+
+You can do it differently if needed. Basically you need an `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` exported in your environment.
+
+Also if you have previously used `aws` CLI or `aws-shell`, you don't need to do anything! Your credentials will be automatically loaded by `awless` from the `~/.aws/credentials` folder.
 
 For more options, see [Installation (wiki)](https://github.com/wallix/awless/wiki/Installation#setup-your-aws-account-with-awless).
 
