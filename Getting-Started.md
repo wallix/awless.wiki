@@ -26,7 +26,9 @@ awless list vpcs
 
 `awless` will detect a first install. It will take care of the configuration, prompting you for your tokens `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` and region. Your can get them from the [IAM console](https://console.aws.amazon.com/iam/home?#home).
 
-You can do it differently if needed. Basically you need an `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` exported in your environment.
+You can do it differently if needed. 
+
+Basically you need an `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` exported in your environment.
 
 Also if you have previously used `aws` CLI or `aws-shell`, you don't need to do anything! Your credentials will be automatically loaded by `awless` from the `~/.aws/credentials` folder.
 
