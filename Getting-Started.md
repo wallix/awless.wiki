@@ -40,7 +40,7 @@ awless config set aws.profile admin
 
 In more details, there are 3 basically ways to customize the AWS region/profile used in `awless`:
 
-1. With the `awless config` ommand: using the official keys `aws.region`/`aws.profile`. Ex: `awless config set aws.region eu-west-1`
+1. With the `awless config` command using the configuration keys `aws.region`/`aws.profile`. Ex: `awless config set aws.region eu-west-1`
 2. With AWS env variables: `AWS_DEFAULT_REGION`/`AWS_DEFAULT_PROFILE`
 3. With global flags: `--aws-region`, `--aws-profile` (or their equivalent shortcuts `-r`, `-p`). Ex: `awless list subnets -v -r eu-west-1` (Note: `-v` verbose flag displays region and profile)
 
