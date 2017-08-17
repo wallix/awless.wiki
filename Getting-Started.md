@@ -245,13 +245,13 @@ awless config set aws.infra.listener.sync false
 
 ### Smart SSH
 
-`awless ssh` provides an easy way to connect via [SSH](https://en.wikipedia.org/wiki/Secure_Shell) to an instance via its name, without needing either the AWS ID, public IP, key name, or account username.
+`awless ssh` provides an easy way to connect via [SSH](https://en.wikipedia.org/wiki/Secure_Shell) to public and private instances via the instance's name, without needing either the AWS ID, public IP, key name, or account username.
 
 If your local host has a SSH client installed, `awless` will use it to connect. Otherwise, it falls back on the Golang embedded SSH client (ex: some Windows machines or minimalistic cloud instances that pilot `awless`).
 
 When connecting to an instance through SSH the key and default SSH user are deduced automatically by `awless`. 
 
-So you can simply and directly ssh to an instance with:
+So you can simply and directly ssh to a public instance with:
 
 ```sh
 awless ssh my-instance-name  # with a name
@@ -271,6 +271,12 @@ Also useful, you can print the SSH config or SSH CLI for any valid instances wit
 awless ssh my-instance --print-config >> ~/.ssh/config
 # or 
 awless ssh my-instance --print-cli
+```
+
+Using the `--through` flag you can connect to a private instance through a public one - both residing in the same VPC -  (i.e. internally using ssh ProxyCommand). Note that for that effect, you need a valid SSH key on both instances. Example:
+
+```
+awless ssh my-private-instance --through my-public-instance
 ```
 
 ### Resolving AMIs identifier
