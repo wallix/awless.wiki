@@ -59,6 +59,13 @@ Templates have a simple **{}** syntax for value that will be filled in later by 
 
 When using the **@** syntax in templates you reference a resource by its name instead of a cryptic id. Behind the scene, `awless` will resolve the id and use during execution.
 
+#### Lists
+
+Lists allow to feed list values to param. List are represented through **[...]**. This can be a list of references, holes or aliases.
+
+```
+create instance securitygroup=[$secgroup, @mysecgroup, {secgroup.from.external}] image=...
+```
 ## One-liner template command
 
 Using the `awless` CLI help you can get all the information on the execution of the builtin one-liners:
