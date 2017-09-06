@@ -8,7 +8,7 @@
 
 * [[Installation]]
 * [[Getting Started]]
-* [Setup Bash or Zsh autocomplete](./Setup-Autocomplete)
+* [[Autocompletion bash & zsh]]
 * [[Templates]]
 * [Building and testing](./Building)
 * [[Contributing]]
