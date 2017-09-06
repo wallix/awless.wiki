@@ -2,13 +2,9 @@ This page explains the short to long-term roadmap for *awless* and complements [
 
 # Support for more AWS services and more features for services already supported
 
-- Load balancing / Auto-scaling
 - CodeDeploy integration
 - CloudFormation support
-- Simple Queue Service / SNS
-- RDS
 - DynamoDb
-- Lambda
 - CloudTrail / CloudWatch
 
 # Queries
@@ -23,7 +19,7 @@ Our current RDF implementation is [badwolf](https://github.com/google/badwolf) w
 
 # Templates
 
-awless also includes an easy-to-write template engine (vs. CloudFormation or TerraForm - which we also plan to integrate).
+awless also includes an easy-to-write template engine (vs. CloudFormation or TerraForm).
 
 [Templates](https://github.com/wallix/awless/wiki/Templates) are based on a sound-language (which was prototyped in OCaml before being implemented in Go) that we plan to formalize and extend:
 
