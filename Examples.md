@@ -46,7 +46,11 @@ By running two one-liners form the command line, the security group created will
 
 ## Attach/Detach policies, groups and users
 
-Define a policy for a user:
+Define a AWS policy for a user:
+
+    awless attach policy user=jsmith service=ec2 access=full
+
+or any policy via full its full arn
 
     awless attach policy user=jsmith arn=arn:aws:iam::aws:policy/AmazonEC2FullAccess
 
@@ -57,6 +61,10 @@ You can remove the association by reverting the previous action:
 or explicitly 
 
     awless detach policy user=jsmith arn=arn:aws:iam::aws:policy/AmazonEC2FullAccess
+
+or detach with 
+
+   awless detach policy user=jsmith service=ec2 access=full
 
 As well as a user you can define a policy for a group:
 
@@ -105,7 +113,7 @@ You will be prompted to fill in:
 For instance, here is a prompt example. Note that we use here aliases (i.e. *name* of resources prefixed with '@')
 
 ```sh
-Please specify (Ctrl+C to quit):
+Please specify (Ctrl+C to quit, Tab for completion):
 instance.name ? my-new-instance-name
 instance.subnet ? @my-existing-subnet
 instance.vpc ? @my-existing-vpc
