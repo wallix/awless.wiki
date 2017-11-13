@@ -21,6 +21,6 @@ Test once with
 
     $ source <(awless completion zsh)
 
-Or add to your ~/.zshrc
+Then add it to your ~/.zshrc by running:
 
     $ echo 'source <(awless completion zsh)\n' >> ~/.zshrc
