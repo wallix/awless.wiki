@@ -36,22 +36,24 @@ For more options, see [Installation (wiki)](https://github.com/wallix/awless/wik
 
 ## Changing AWS region or profile
 
-You can always do:
-
-```sh
-awless config set aws.region us-west-2
 ```
-```sh
-awless config set aws.profile admin
+awless switch us-west-1    # configure awless to use us-west-1 region
+awless switch admin        # configure awless to use the admin profile
 ```
 
-In more details, there are 3 basically ways to customize the AWS region/profile used in `awless`:
+```
+awless list subnets -p default    # ephemeral change to default profile
+awless list subnets -r eu-west-3  # ephemeral change to region eu-west-3
+```
 
-1. With the `awless config` command using the configuration keys `aws.region`/`aws.profile`. Ex: `awless config set aws.region eu-west-1`
-2. With AWS env variables: `AWS_DEFAULT_REGION`/`AWS_DEFAULT_PROFILE`
-3. With global flags: `--aws-region`, `--aws-profile` (or their equivalent shortcuts `-r`, `-p`). Ex: `awless list subnets -v -r eu-west-1` (Note: `-v` verbose flag displays region and profile)
+In details, in order to define your AWS region and profile at runtime `awless` use the following in **that order of precedence**:
 
-At runtime, *the latest ones overwrite the previous ones*. For example, the `AWS_DEFAULT_REGION` env variable takes precedence over the `awless` config key. Similarly, the `--aws-region` flag takes precedence over `AWS_DEFAULT_REGION` and the `awless` config key.
+1. Global awless CLI flags `--aws-region`, `--aws-profile` (or shortcuts `-r`, `-p`)
+2. AWS env variables `AWS_DEFAULT_REGION`/`AWS_DEFAULT_PROFILE`
+3. profile/region from  `awless config` updated through `awless switch`
+
+For instance, flag `-r` overwrites `AWS_DEFAULT_REGION` which overwrites `awless config`.
+
 
 ## Setup shell autocompletion
 
