@@ -50,6 +50,8 @@ awless list subnets -p default    # ephemeral change to default profile
 awless list subnets -r eu-west-3  # ephemeral change to region eu-west-3
 ```
 
+To know your current `awless` profile/region you can view `awless config` or use the `-v` verbose flag on any command.
+
 In details, in order to define your AWS region and profile at runtime `awless` use the following in **that order of precedence**:
 
 1. Global awless CLI flags `--aws-region`, `--aws-profile` (or shortcuts `-r`, `-p`)
