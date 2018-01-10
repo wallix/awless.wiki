@@ -42,8 +42,6 @@ You can change your profile and/or region with:
 awless switch us-west-1       # configure awless to use us-west-1 region
 awless switch admin           # configure awless to use the admin profile
 
-or
-
 awless switch admin us-west-1 # both at once
 awless switch us-west-1 admin # order does not matter
 ```
