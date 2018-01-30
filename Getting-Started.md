@@ -116,10 +116,18 @@ awless list instances --filter "private ip"=127.0.0.1
 For instance, you could list all storage objects in a given bucket using only local data with:
 
 ```sh
-awless --local ls s3objects --filter name=pdf-bucket 
+awless --local ls s3objects --filter bucket=pdf-bucket 
 ```
 
-Note that filters:
+or fetching Route53 records for a specific zone:
+
+```sh
+awless ls records --filter name=io 
+```
+
+When possible (i.e. AWS API) this filters are sent to AWS to optimize resource fetching (less throttling, etc...) so that we bring back only useful resources. Otherwise, resources are fetched in bulk and filtering is done locally.
+
+Note also that filters:
 
 1. ignore case when matching
 2. will match when result string contains the search string (ex: `--filter state=Run` will match instances with state `running`)
