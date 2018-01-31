@@ -119,7 +119,14 @@ For instance, you could list all storage objects in a given bucket using only lo
 awless --local ls s3objects --filter bucket=pdf-bucket 
 ```
 
-or fetching Route53 records for a specific zone:
+also
+
+```sh
+awless ls buckets --filter id=static-website
+
+```
+
+...or fetching Route53 records for a specific zone:
 
 ```sh
 awless ls records --filter name=io 
