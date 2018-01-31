@@ -59,7 +59,8 @@ In details, in order to define your AWS region and profile at runtime `awless` u
 
 1. Global awless CLI flags `--aws-region`, `--aws-profile` (or shortcuts `-r`, `-p`)
 2. AWS env variables `AWS_DEFAULT_REGION`/`AWS_DEFAULT_PROFILE`
-3. profile/region from  `awless config` updated through `awless switch`
+3. Region embedded in a profile through AWS shared config files (i.e. ~/.aws/{credentials,config})
+3. profile/region from  `awless config` (updated through `awless switch`)
 
 For instance, flag `-r` overwrites `AWS_DEFAULT_REGION` which overwrites `awless config`.
 
