@@ -4,22 +4,31 @@ It is performed by people with accesses to the Github repo and the update server
 
 Overview of the steps involved:
 
-1. [Run the full test suite]()
-2. [Binaries release](Binaries_release)
-3. [Brew release]()
-4. [Make the release available]()
-5. [Tweet it]()
+1. [Run the full test suite](run-the-full-test-suite)
+2. [Binaries release](binaries-release)
+3. [Brew release](brew-release)
+4. [Make the release available](make-the-release-available)
+5. [Tweet it](tweet-it)
 
 ## Run the full test suite
 
 **Disclaimer: running the smoke tests cost money!!**
 
+The basic acceptance tests
+
 ```sh
 $ cd awless
 $ go test ./... -race
-// The following last 2 mins
+```
+
+Real life tests on main `awless` features. Last ~2 mins
+
+```sh
 $ ./smoke_tests/smoke_test.sh
-// The following last 30 mins!!
+```
+Real life tests on most of the AWS services. Last ~30 mins
+
+```sh
 $ ./smoke_tests/test-all-drivers.sh
 ```
 
