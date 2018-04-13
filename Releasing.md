@@ -1,6 +1,4 @@
-`awless` releases strive for quality and stability and shall not break the users!
-
-It is performed by people with accesses to the Github repo and the update server.
+**`awless` releases strive for quality and stability and do not break the users!** It is performed by people with accesses to the Github repo and the update server.
 
 Overview of the steps involved:
 
