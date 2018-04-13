@@ -6,12 +6,14 @@ To modify the version broadcasted on the the update server do the following:
 
 ```sh
 $ awless ssh awless-updates
-$ 
+# sudo vim goapps/awless-services/version.json
+# sudo systemctl restart awless-metrics
 ```
 
 Details on the update server as of `13-04-2018` are:
 
 | KeyPair           | awless-metrics-dev                                 |
+|-------------------|----------------------------------------------------|
 | Name              | awless-updates                                     |
 | NetworkInterfaces | [eni-6cd3723d]                                     |
 | Private IP        | 172.31.44.130                                      |
