@@ -4,11 +4,11 @@ A release is performed by people with accesses to the Github repo and the update
 
 Overview of the steps involved:
 
-1. [Run the full test suite](run-the-full-test-suite)
-2. [Binaries release](binaries-release)
-3. [Brew release](brew-release)
-4. [Make the release available](make-the-release-available)
-5. [Tweet it](tweet-it)
+1. [Run the full test suite](#run-the-full-test-suite)
+2. [Binaries release](#binaries-release)
+3. [Brew release](#brew-release)
+4. [Make the release available](#make-the-release-available)
+5. [Tweet it](#tweet-it)
 
 ## Run the full test suite
 
@@ -154,3 +154,7 @@ Details on the update server as of `13-04-2018` are:
 | Uptime            | 16 months                                          |
 | Vpc               | vpc-00b68c65                                       |
 | Zone              | eu-west-1c  
+
+## Tweet it
+
+For those with accesses to the [Twitter awless CLI](https://twitter.com/awlesscli) you can now craft a nice tweet about the latest release. It shall be product oriented!
