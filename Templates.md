@@ -15,6 +15,8 @@ Parameters can be either:
 - filled transparently by your local config defaults (i.e: instance ami, instance type, etc...)
 - completed through dynamic CLI prompting for missing required arguments
 
+[Here](https://github.com/wallix/awless-templates/tree/master/cockroachdb) would be an example of deploying an infrastructure using `awless` templates:
+
 Under the hood, an `awless` template is parsed with a [parsing expression grammar](https://en.wikipedia.org/wiki/Parsing_expression_grammar) in order to build an [abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree). 
 
 The template AST is then traversed, verified and dry-run(ed) against a given cloud driver (i.e: AWS aws-sdk-go) so that scripted actions against the cloud can be performed.
