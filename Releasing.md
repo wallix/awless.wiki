@@ -141,13 +141,12 @@ ubuntu@awless-metrics-dev:~$ sudo systemctl restart awless-metrics
 
 Details on the update server as of `13-04-2018` are:
 
-| KeyPair           | awless-metrics-dev                                 |
+| Prop              | Value                                              |
 |-------------------|----------------------------------------------------|
 | Name              | awless-updates                                     |
 | Private IP        | 172.31.44.130                                      |
 | Public IP         | 34.249.239.216                                     |
 | PublicDNS         | ec2-34-249-239-216.eu-west-1.compute.amazonaws.com |
-| SecurityGroups    | [sg-9e3bb9f8]                                      |
 | State             | running                                            |
 | Subnet            | subnet-267d517f                                    |
 | Type              | t2.medium                                          |
