@@ -15,16 +15,12 @@ Details on the update server as of `13-04-2018` are:
 | KeyPair           | awless-metrics-dev                                 |
 |-------------------|----------------------------------------------------|
 | Name              | awless-updates                                     |
-| NetworkInterfaces | [eni-6cd3723d]                                     |
 | Private IP        | 172.31.44.130                                      |
 | Public IP         | 34.249.239.216                                     |
 | PublicDNS         | ec2-34-249-239-216.eu-west-1.compute.amazonaws.com |
-| RootDevice        | /dev/sda1                                          |
-| RootDeviceType    | ebs                                                |
 | SecurityGroups    | [sg-9e3bb9f8]                                      |
 | State             | running                                            |
 | Subnet            | subnet-267d517f                                    |
-| Tags              | [Name=awless-updates]                              |
 | Type              | t2.medium                                          |
 | Uptime            | 16 months                                          |
 | Vpc               | vpc-00b68c65                                       |
