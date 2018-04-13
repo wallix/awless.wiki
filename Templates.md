@@ -15,7 +15,7 @@ Parameters can be either:
 - filled transparently by your local config defaults (i.e: instance ami, instance type, etc...)
 - completed through dynamic CLI prompting for missing required arguments
 
-[Here](https://github.com/wallix/awless-templates/tree/master/cockroachdb) would be an example of deploying an infrastructure using `awless` templates:
+[Here would be an example of deploying an infrastructure](https://github.com/wallix/awless-templates/tree/master/cockroachdb) using `awless` templates:
 
 Under the hood, an `awless` template is parsed with a [parsing expression grammar](https://en.wikipedia.org/wiki/Parsing_expression_grammar) in order to build an [abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree). 
 
