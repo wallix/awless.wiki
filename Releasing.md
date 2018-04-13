@@ -2,6 +2,8 @@
 
 Here are the steps to perform the Github release containing the binaries. Let us say we are releasing v0.1.10
 
+1. Performs the following commands
+
 ```sh
 $ cd awless
 $ git pull
@@ -17,6 +19,12 @@ $ go run release.go -tag v0.1.10
 # If all went well in the above steps
 $ git push --tags
 ```
+
+2. On Github do a "New Draft Release" and fill in the draft following the format of preceding releases. Most importantly copy/paste the CHANGELOG.md section of the release
+
+3. Drag and drop to the "Draft Release" all the binaries built in the previous step.
+
+4. Publish the Draft Release
 
 ## Brew release
 
