@@ -1,8 +1,38 @@
+## Make the release available
+
+**Once you have perform the Binaries and Brew releases** (see below), you have to update the [awless update server](https://updates.awless.io/) so that current regular users get notified that a new version is available.
+
+To modify the version broadcasted on the the update server do the following:
+
+```sh
+$ awless ssh awless-updates
+$ 
+```
+
+Details on the update server as of `13-04-2018` are:
+
+| KeyPair           | awless-metrics-dev                                 |
+| Name              | awless-updates                                     |
+| NetworkInterfaces | [eni-6cd3723d]                                     |
+| Private IP        | 172.31.44.130                                      |
+| Public IP         | 34.249.239.216                                     |
+| PublicDNS         | ec2-34-249-239-216.eu-west-1.compute.amazonaws.com |
+| RootDevice        | /dev/sda1                                          |
+| RootDeviceType    | ebs                                                |
+| SecurityGroups    | [sg-9e3bb9f8]                                      |
+| State             | running                                            |
+| Subnet            | subnet-267d517f                                    |
+| Tags              | [Name=awless-updates]                              |
+| Type              | t2.medium                                          |
+| Uptime            | 16 months                                          |
+| Vpc               | vpc-00b68c65                                       |
+| Zone              | eu-west-1c  
+
 ## Binaries release
 
 Here are the steps to perform the Github release containing the binaries. Let us say we are releasing v0.1.10
 
-1. Performs the following commands
+1. First performs the following commands on your local repo
 
 ```sh
 $ cd awless
