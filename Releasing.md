@@ -1,4 +1,24 @@
-## Brew
+## Binaries release
+
+Here are the steps to perform the Github release containing the binaries. Let us say we are releasing v0.1.10
+
+```sh
+$ cd awless
+$ git pull
+# Edit the CHANGELOG.md to change the unreleased key word to the current date
+$ vim CHANGELOG.md 
+# Edit and bump the code version to v0.1.10
+$ vim config/version.go
+$ git commit -m "Bumping version before release"
+# List all current tags (i.e. released version)
+$ git tag 
+$ git tag v0.1.10
+$ go run release.go -tag v0.1.10
+# If all went well in the above steps
+$ git push --tags
+```
+
+## Brew release
 
 ### Prerequisite
 
