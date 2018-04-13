@@ -1,31 +1,29 @@
-## Make the release available
+`awless` releases strive for quality and stability and shall not break the users!
 
-**Once you have perform the Binaries and Brew releases** (see below), you have to update the [awless update server](https://updates.awless.io/) so that current regular users get notified that a new version is available.
+It is performed by people with accesses to the Github repo and the update server.
 
-To modify the version broadcasted on the update server you need to be able to SSH to it:
+Overview of the steps involved:
+
+1. [Run the full test suite]()
+2. [Binaries release](Binaries_release)
+3. [Brew release]()
+4. [Make the release available]()
+5. [Tweet it]()
+
+## Run the full test suite
+
+**Disclaimer: running the smoke tests cost money!!**
 
 ```sh
-$ awless ssh awless-updates
-# Then update the version and restart the service
-ubuntu@awless-metrics-dev:~$ sudo vim goapps/awless-services/version.json
-ubuntu@awless-metrics-dev:~$ sudo systemctl restart awless-metrics
+$ cd awless
+$ go test ./... -race
+// The following last 2 mins
+$ ./smoke_tests/smoke_test.sh
+// The following last 30 mins!!
+$ ./smoke_tests/test-all-drivers.sh
 ```
 
-Details on the update server as of `13-04-2018` are:
-
-| KeyPair           | awless-metrics-dev                                 |
-|-------------------|----------------------------------------------------|
-| Name              | awless-updates                                     |
-| Private IP        | 172.31.44.130                                      |
-| Public IP         | 34.249.239.216                                     |
-| PublicDNS         | ec2-34-249-239-216.eu-west-1.compute.amazonaws.com |
-| SecurityGroups    | [sg-9e3bb9f8]                                      |
-| State             | running                                            |
-| Subnet            | subnet-267d517f                                    |
-| Type              | t2.medium                                          |
-| Uptime            | 16 months                                          |
-| Vpc               | vpc-00b68c65                                       |
-| Zone              | eu-west-1c  
+If any of that breaks do not release and fix it.
 
 ## Binaries release
 
@@ -117,3 +115,32 @@ You can now publish the release and test that everything has worked as expected:
     ...
     ==> Downloading from https://github-production-release....
     ...
+
+## Make the release available
+
+**Once you have perform the Binaries and Brew releases** (see below), you have to update the [awless update server](https://updates.awless.io/) so that current regular users get notified that a new version is available.
+
+To modify the version broadcasted on the update server you need to be able to SSH to it:
+
+```sh
+$ awless ssh awless-updates
+# Then update the version and restart the service
+ubuntu@awless-metrics-dev:~$ sudo vim goapps/awless-services/version.json
+ubuntu@awless-metrics-dev:~$ sudo systemctl restart awless-metrics
+```
+
+Details on the update server as of `13-04-2018` are:
+
+| KeyPair           | awless-metrics-dev                                 |
+|-------------------|----------------------------------------------------|
+| Name              | awless-updates                                     |
+| Private IP        | 172.31.44.130                                      |
+| Public IP         | 34.249.239.216                                     |
+| PublicDNS         | ec2-34-249-239-216.eu-west-1.compute.amazonaws.com |
+| SecurityGroups    | [sg-9e3bb9f8]                                      |
+| State             | running                                            |
+| Subnet            | subnet-267d517f                                    |
+| Type              | t2.medium                                          |
+| Uptime            | 16 months                                          |
+| Vpc               | vpc-00b68c65                                       |
+| Zone              | eu-west-1c  
