@@ -1,6 +1,29 @@
 This page explains the short to long-term roadmap for *awless* and complements [awless Issues](https://github.com/wallix/awless/issues).
 
-# Support for more AWS services and more features for services already supported
+# Features
+
+1. **Meta templates** are compact and concise template that reuse all existing basic templates. This allows user to deploy complex infrastructure using a concise yet complete template.
+
+2. Users should be able to nuke/destroy resources tree (_--cascade-delete_) while having sound prompting/review/confirm. For example: remove this subnet and all dandling resources; delete a VPC easily
+
+3. List entities in all local regions (new region column added dynamically) _--all-local-regions_
+
+4. Show entities across all local synced regions _--all-local-regions_
+
+5. Being able to resume a `awless run` or `awless revert` _--continue_
+
+6. In templates, being able to reference some AWLESS builtin and ENV data (injected during compilation). For example: .... AWLESS.MY_IP
+
+7. Revert multiple IDs
+
+8. In template user can reference properties of created resources (bug feature requiring lots of sound work).
+
+9. User can show a reference from the past with the `--history` flag (urrently in awless, local graph & data are under git already!)
+
+10. Make the awless-scheduler work with recent version of awless and make it an User can 
+
+
+# More AWS services
 
 - CodeDeploy integration
 - CloudFormation support
