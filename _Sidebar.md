@@ -11,6 +11,7 @@
 * [Autocompletion bash & zsh](https://github.com/wallix/awless/wiki/Autocompletion-bash-&-zsh)
 * [[Templates]]
 * [Building and testing](./Building)
+* [[Releasing]]
 * [[Contributing]]
 
 ----
