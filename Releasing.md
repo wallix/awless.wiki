@@ -1,4 +1,6 @@
-**`awless` releases strive for quality and stability and do not break the users!** It is performed by people with accesses to the Github repo and the update server.
+**`awless` releases strive for quality and stability and do not break the users!** All new features should have been demoed to at least one member of the team. 
+
+A release is performed by people with accesses to the Github repo and the update server.
 
 Overview of the steps involved:
 
@@ -12,19 +14,20 @@ Overview of the steps involved:
 
 **Disclaimer: running the smoke tests cost money!!**
 
-The basic acceptance tests
+1. The basic acceptance tests
 
 ```sh
 $ cd awless
 $ go test ./... -race
 ```
 
-Real life tests on main `awless` features. Last ~2 mins
+2. Real life tests on main `awless` features. Last ~2 mins
 
 ```sh
 $ ./smoke_tests/smoke_test.sh
 ```
-Real life tests on most of the AWS services. Last ~30 mins
+
+3. Real life tests on most of the AWS services. Last ~30 mins
 
 ```sh
 $ ./smoke_tests/test-all-drivers.sh
