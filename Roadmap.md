@@ -20,7 +20,7 @@ This page explains the short to long-term roadmap for *awless* and complements [
 
 9. User can show a reference from the past with the `--history` flag (urrently in awless, local graph & data are under git already!)
 
-10. Make the awless-scheduler work with recent version of awless and make it an User can 
+10. Fix the awless-scheduler with latest awless and make it so that we can install locally as a systemd  or launchctl service.
 
 
 # More AWS services
