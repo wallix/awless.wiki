@@ -2,12 +2,13 @@
 
 **Once you have perform the Binaries and Brew releases** (see below), you have to update the [awless update server](https://updates.awless.io/) so that current regular users get notified that a new version is available.
 
-To modify the version broadcasted on the the update server do the following:
+To modify the version broadcasted on the update server you need to be able to SSH to it:
 
 ```sh
 $ awless ssh awless-updates
-# sudo vim goapps/awless-services/version.json
-# sudo systemctl restart awless-metrics
+# Then update the version and restart the service
+ubuntu@awless-metrics-dev:~$ sudo vim goapps/awless-services/version.json
+ubuntu@awless-metrics-dev:~$ sudo systemctl restart awless-metrics
 ```
 
 Details on the update server as of `13-04-2018` are:
