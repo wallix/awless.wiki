@@ -2,21 +2,18 @@ This page explains the short to long-term roadmap for *awless* and complements [
 
 # Ideas / Upcoming Features
 
-0. Nuke feature: Being able to nuke/destroy cloud resources from a given a entry point (i.e. node in the graph of your resources). This would allow to revert anything. Since at the moment, reverting template only works for when there was no subsequent changes to the deployment, having the `nuke feature` would give you prompt when reverting a deployment indicating if you agree to destroy that resource along with reverting your deployment.
+0. **Nuke feature**: Being able to nuke/destroy cloud resources from a given a entry point (i.e. node in the graph of your resources). This would allow to revert anything. Since at the moment, reverting template only works for when there was no subsequent changes to the deployment, having the `nuke feature` would give you prompt when reverting a deployment indicating if you agree to destroy that resource along with reverting your deployment.
 
-1. **Meta templates** are compact and concise template that reuse all existing basic templates. This allows user to deploy complex infrastructure using a concise yet complete template. Meta templates are hence shorter template that are behind the scene basically composed of the basic/primitive/existing awless raw template commands. The challenge (not that difficult though) is to introduce that in the compiler. 
-
-Example:
+1. **Meta templates** are compact and concise template that reuse all existing basic templates. This allows user to deploy complex infrastructure using a concise yet complete template. Meta templates are hence shorter template that are behind the scene basically composed of the basic/primitive/existing awless raw template commands. The challenge (not that difficult though) is to introduce that in the compiler. Example:
 
     Meta template:
-```
-create securitygroup vpc=... name=... cidr=0.0.0.0/0 portrange=22
-```
+
+    create securitygroup vpc=... name=... cidr=0.0.0.0/0 portrange=22
+
     Expanded to: 
-```
-sgroup = create securitygroup vpc={instance.vpc} description=ssh-access name=ssh-from-internet
-update securitygroup id=$sgroup inbound=authorize protocol=tcp cidr=0.0.0.0/0 portrange=22
-```
+    sgroup = create securitygroup vpc={instance.vpc} description=ssh-access name=ssh-from-internet
+    update securitygroup id=$sgroup inbound=authorize protocol=tcp cidr=0.0.0.0/0 portrange=22
+
 
 2. Users should be able to nuke/destroy resources tree (_--cascade-delete_) while having sound prompting/review/confirm. For example: remove this subnet and all dandling resources; delete a VPC easily
 
