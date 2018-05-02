@@ -2,36 +2,36 @@ This page explains the short to long-term roadmap for *awless* and complements [
 
 # Ideas / Upcoming Features
 
-0. **Nuke feature**: Being able to nuke/destroy cloud resources from a given a entry point (i.e. node in the graph of your resources). This would allow to revert anything. Since at the moment, reverting template only works for when there was no subsequent changes to the deployment, having the `nuke feature` would give you prompt when reverting a deployment indicating if you agree to destroy that resource along with reverting your deployment.
+* **Revert with nuke prompting**: Being able to nuke/destroy cloud resources from a given a entry point (i.e. node in the graph of your resources). This would allow to revert anything. Since at the moment, reverting template only works for when there was no subsequent changes to the deployment, having the `nuke feature` would give you prompt when reverting a deployment indicating if you agree to destroy that resource along with reverting your deployment.
 
-1. **Meta templates** are compact and concise template that reuse all existing basic templates. This allows user to deploy complex infrastructure using a concise yet complete template. Meta templates are hence shorter template that are behind the scene basically composed of the basic/primitive/existing awless raw template commands. The challenge (not that difficult though) is to introduce that in the compiler. Example:
+* **Meta templates** are compact and concise template that reuse all existing basic templates. This allows user to deploy complex infrastructure using a concise yet complete template. Meta templates are hence shorter template that are behind the scene basically composed of the basic/primitive/existing awless raw template commands. The challenge (not that difficult though) is to introduce that in the compiler. Example:
 
-    Meta template:
+        Meta template:
 
-    create securitygroup vpc=... name=... cidr=0.0.0.0/0 portrange=22
+        create securitygroup vpc=... name=... cidr=0.0.0.0/0 portrange=22
 
-    Expanded to: 
-    sgroup = create securitygroup vpc={instance.vpc} description=ssh-access name=ssh-from-internet
-    update securitygroup id=$sgroup inbound=authorize protocol=tcp cidr=0.0.0.0/0 portrange=22
+        Expanded to: 
+        sgroup = create securitygroup vpc={instance.vpc} description=ssh-access name=ssh-from-internet
+        update securitygroup id=$sgroup inbound=authorize protocol=tcp cidr=0.0.0.0/0 portrange=22
 
 
-2. Users should be able to nuke/destroy resources tree (_--cascade-delete_) while having sound prompting/review/confirm. For example: remove this subnet and all dandling resources; delete a VPC easily
+* Users should be able to nuke/destroy resources tree (_--cascade-delete_) while having sound prompting/review/confirm. For example: remove this subnet and all dandling resources; delete a VPC easily
 
-3. List entities in all local regions (new region column added dynamically) _--all-local-regions_
+* List entities in all local regions (new region column added dynamically) _--all-local-regions_
 
-4. Show entities across all local synced regions _--all-local-regions_
+* Show entities across all local synced regions _--all-local-regions_
 
-5. Being able to resume a `awless run` or `awless revert` _--continue_
+* Being able to resume a `awless run` or `awless revert` _--continue_
 
-6. In templates, being able to reference some AWLESS builtin and ENV data (injected during compilation). For example: .... AWLESS.MY_IP
+* In templates, being able to reference some AWLESS builtin and ENV data (injected during compilation). For example: .... AWLESS.MY_IP
 
-7. Revert multiple IDs
+* Revert multiple IDs
 
-8. In template user can reference properties of created resources (bug feature requiring lots of sound work).
+* In template user can reference properties of created resources (bug feature requiring lots of sound work).
 
-9. User can show a reference from the past with the `--history` flag (urrently in awless, local graph & data are under git already!)
+* User can show a reference from the past with the `--history` flag (urrently in awless, local graph & data are under git already!)
 
-10. Fix the awless-scheduler with latest awless and make it so that we can install locally as a systemd  or launchctl service.
+* Fix the awless-scheduler with latest awless and make it so that we can install locally as a systemd  or launchctl service.
 
 
 # More AWS services
