@@ -7,7 +7,7 @@ You can easily generate `awless` completion, either for bash or zsh.
 For Mac OS X, with brew
 
     $ brew install bash-completion
-    $ echo '[ -f /usr/local/etc/bash_completion ] && . /usr/local/etc/bash_completion\n' >> ~/.bashrc
+    $ echo '[ -f /usr/local/etc/bash_completion ] && . /usr/local/etc/bash_completion' >> ~/.bashrc
     $ awless completion bash > /usr/local/etc/bash_completion.d/awless
 
 For Ubuntu
