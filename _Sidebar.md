@@ -15,8 +15,8 @@
 
 ### Contributing
 
-* [[Fork and run]](./Forking)
-* [[Adding new AWS service]](./AWS)
+* [Fork and run](./Forking)
+* [Adding new AWS service](./AWS)
 * [[Releasing]]
 
 ----
