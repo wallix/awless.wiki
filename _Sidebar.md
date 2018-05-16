@@ -16,6 +16,7 @@
 ### Contributing
 
 * [[Fork and run]]
+* [[Contributing]]
 * [Building and testing](./Building)
 * [[Adding new AWS service]]
 * [[Releasing]]
