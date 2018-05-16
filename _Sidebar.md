@@ -12,7 +12,13 @@
 * [[Templates]]
 * [Building and testing](./Building)
 * [[Releasing]]
+
+----
+
+### Contributing
+
 * [[Contributing]]
+* [[Adding new AWS service]]
 
 ----
 
