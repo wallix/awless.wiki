@@ -10,14 +10,14 @@
 * [[Getting Started]]
 * [Autocompletion bash & zsh](https://github.com/wallix/awless/wiki/Autocompletion-bash-&-zsh)
 * [[Templates]]
-* [Building and testing](./Building)
 * [[Releasing]]
 
 ----
 
 ### Contributing
 
-* [[Contributing]]
+* [[Fork and run]]
+* [Building and testing](./Building)
 * [[Adding new AWS service]]
 
 ----
