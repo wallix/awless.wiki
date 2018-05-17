@@ -12,35 +12,9 @@ Overview of the steps involved:
 
 ## Run the full test suite
 
-**Disclaimer: running the smoke tests cost money!!**
+Report to the [Testing wiki page](./Testing) and run the entire suite.
 
-0. Run idempotent code generation to make sure nothing changes
-```sh
-$ cd awless
-$ make generate
-``` 
-Nothing should have changed or be newly generated, otherwise your are not ready for a release.
-
-1. The basic unit, integration and AWS acceptance tests
-
-```sh
-$ cd awless
-$ go test ./... -race
-```
-
-2. Real life tests on main `awless` features. Last ~2 mins (cost money)
-
-```sh
-$ ./smoke_tests/smoke_test.sh
-```
-
-3. Real life tests on most of the AWS services. Last ~30 mins (cost money)
-
-```sh
-$ ./smoke_tests/test-all-drivers.sh
-```
-
-If any of that breaks do not release and fix it.
+If failure is a show stopper!
 
 ## Binaries release
 
