@@ -1,5 +1,3 @@
-# Generated code
-
 `awless` relies in part on Golang code generation. 
 
 Since `awless` (among other things) basically wraps AWS services intelligently, a lot of the pumbling and wrapping code can be automatically generated safely from AWS API and struct definition. This allow to write manually some code only when necessary or when value is added.

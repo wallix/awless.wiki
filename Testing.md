@@ -1,5 +1,3 @@
-# Testing
-
 `awless` has been from the start a Test Driven Development project. 
 
 It has allowed the team to move quickly (multiple refactoring, re-design, code reduction, etc.) and safely, ensuring user features could be implemented while keeping the complete integrity of the existing product.
