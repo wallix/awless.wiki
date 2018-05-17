@@ -1,14 +1,18 @@
 # Forking
 
+In case you want to submit a pull request, you will have to follow these steps:
+
 1. Fork `awless` on github https://github.com/wallix/awless.git
 2. Create a new branch for your feature `git checkout -b feature-branch`
 3. Add your feature and its tests
 4. Commit your changes  `git commit -a -m "New feature"`
-5. Test your changes and the whole `awless` project, following the procedure described [on the building page](./Building#Test) 
+5. Test your changes and the whole `awless` project, following the procedure described [on the testing page](./Testing) 
 6. Push the branch to your github `git push -u origin feature-branch`
 7. Create a new pull request 
 
-_If you just want to play with the source code you can just get the sources with:_
+# Sources
+
+If you just want to play or code against the source code you can just get the sources with:
 
     go get -u github.com/wallix/awless
 
@@ -16,10 +20,12 @@ _If you just want to play with the source code you can just get the sources with
 
 You need first need to [install Golang >= 1.10](https://golang.org/doc/install) to build `awless`.
 
-## Unit test
+## Quick test
 
     $ cd awless
     $ go test -v -race ./...
+
+Have a look at the [Testing wiki page](./Testing) for more on the `awless` test suite.
 		
 ## Build and Run
 
