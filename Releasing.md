@@ -14,7 +14,7 @@ Overview of the steps involved:
 
 Report to the [Testing wiki page](./Testing) and run the entire suite.
 
-If failure is a show stopper!
+Any failure is a show stopper!
 
 ## Binaries release
 
