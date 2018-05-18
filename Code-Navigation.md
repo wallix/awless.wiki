@@ -26,7 +26,7 @@ Within [aws/spec](https://github.com/wallix/awless/tree/master/aws/spec) (we cal
 
 A `spec` is basically a Golang struct with some metadata (i.e. Golang struct field tags), that implements methods which either statisfy hooks and/or interfaces.
 
-This way a `AWS spec` captures at the same time:
+This way an `AWS spec` captures at the same time:
 
 * metadata information: useful to capture all the needed AWS API info and to generate code from it.
 * actual implementation and runnnable methods: useful when instantiating a struct a calling methods on it
@@ -42,6 +42,6 @@ So within this `aws/spec` directory:
 
 Importantly, within this directory there is 3 generated files:
     
-* [generated cmd and template definitions (gen_cmds_defs.go)](https://github.com/wallix/awless/blob/master/aws/spec/gen_cmds_defs.go):
-* [factories to build new spec (gen_inits.go)](https://github.com/wallix/awless/blob/master/aws/spec/gen_inits.go)
-* [each command runnable code with implemented hooks](https://github.com/wallix/awless/blob/master/aws/spec/gen_runs.go)
+* [aws/spec/gen_cmds_defs.go](https://github.com/wallix/awless/blob/master/aws/spec/gen_cmds_defs.go): generated command and template definitions
+* [aws/spec/gen_inits.go](https://github.com/wallix/awless/blob/master/aws/spec/gen_inits.go): factories to build and instantiate new AWS spec
+* [aws/spec/gen_runs.go](https://github.com/wallix/awless/blob/master/aws/spec/gen_runs.go): each command runnable code with implemented hooks
