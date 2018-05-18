@@ -6,15 +6,17 @@ Anyway the following will help you understand how the `awless` code is organized
 
 ## Template processing
 
-Let's say you issue the cloud command `create instance name=redis-prod` either from the CLI (i.e. `awless create instance name=redis-prod`) or from running a template file containing the actual line. Both end up being processing the same way.
+Let's say you issue the cloud command `create instance name=redis-prod` either from the CLI (i.e. `awless create instance name=redis-prod`) or from running a template file containing the actual line. 
+
+Both end up being processing the same way:
 
 * Lexing, parsing and AST representation of this line starts in [template/parser.go](https://github.com/wallix/awless/blob/master/template/parser.go) the bulk of it being in [template/internal/ast](https://github.com/wallix/awless/tree/master/template/internal/ast)
 
-* Compilation and passes made on the AST in [template/compile.go](https://github.com/wallix/awless/blob/master/template/compile.go) 
+* Compilation and passes made on the AST in [template/compile.go](https://github.com/wallix/awless/blob/master/template/compile.go). Note that the compiler is cloud agnostic.
 
-* [template/params](https://github.com/wallix/awless/tree/master/template/params) define all the abstract logic and interfaces to bridge between AWS cloud specs (i.e. drivers) and the compiler.
+* [template/params](https://github.com/wallix/awless/tree/master/template/params) abstract logic and interfaces are used within the compiler to process incoming commands params. This package bridges the AWS incoming params and the compiler making sure no cloud logic leaks into the compiler.
 
-* [template/env](https://github.com/wallix/awless/tree/master/template/env) will define the interfaces for the a template's _compile environment_  (i.e. `cenv`) and a template's *running environment* (i.e. `renv`)
+* [template/env](https://github.com/wallix/awless/tree/master/template/env) defines the interfaces for the template's _compile environment_  (i.e. `cenv`) and a template's *running environment* (i.e. `renv`)
 
 * [template/runner.go](https://github.com/wallix/awless/blob/master/template/runner.go) allows you to wrap context and hooks around a template run. 
 
