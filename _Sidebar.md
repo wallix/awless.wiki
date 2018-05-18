@@ -18,6 +18,7 @@
 * [Fork and run](./Forking)
 * [[Testing]]
 * [[Code Generation]]
+* [[Code Navigation]]
 * [[Adding an AWS service]]
 * [[Releasing]]
 
