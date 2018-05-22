@@ -1,8 +1,6 @@
-# New AWS service
-
 Adding a new AWS API service to `awless` is an important process that needs to be crafted patiently. 
 
-This process is basicallyreviewing the cumbersome/exhaustive params/attributes for a given AWS service and adapting them intelligently to `awless` commands/models.
+This process consists basically in reviewing the cumbersome/exhaustive params/attributes for a given AWS service and adapting them intelligently to `awless` commands/models.
 
 It means that the `awless` CLI will be augmented. For instance adding ELB Classic Load Balancer, the following CLI commands/models would come to life:
 
@@ -13,11 +11,13 @@ It means that the `awless` CLI will be augmented. For instance adding ELB Classi
 
 _What kind of AWS service to add?_ Usually, **infrastructure centric** AWS services (EC2, ELB, S3, IAM, etc.) add the most value to `awless` since they complement and enrich the existing `awless` model of your infrastructure. Other AWS service that stands more on their own and do not enrich the infrastructure local graph can be added, but they have less relations with existing entities, so they will focus more on the listing. Also do not forget that each AWS service added to `awless` add more data to sync and grows the graph to manage. 
 
-Before doing a pull request to add a new service make sure you have read the other _Contributing_ sections on _Testing, Code generation, Code navigation_, etc. 
+**Before doing a pull request to add a new service make sure you have read the other _Contributing_ sections on _Testing, Code generation, Code navigation_, etc.**
 
-Now this [commit that added the support of Classic ELB](https://github.com/wallix/awless/commit/e1c57b54fc38b312224d0c901b8798c8bb50479f) is a very good real life example and a full reference to understand on how to integrate a new service.
+----
 
-Note that files in this commit starting by `gen_` are generated (since the [documentation on code generation in awless](./Code-Generation)) ()
+Now the method to help you understand this process is to take a reference this [commit that added the support of Classic ELB](https://github.com/wallix/awless/commit/e1c57b54fc38b312224d0c901b8798c8bb50479f). It is a very good real life example to see how to integrate a new service.
+
+The following files from the commit starting by `gen_` are generated code (check out [documentation on code generation in awless](./Code-Generation))
 
 - `acceptance/aws/gen_factory.go`
 - `acceptance/aws/gen_mocks.go`
