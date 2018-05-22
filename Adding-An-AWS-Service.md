@@ -15,7 +15,7 @@ _What kind of AWS service to add?_ Usually, **infrastructure centric** AWS servi
 
 ----
 
-Now the method to help you understand this process is to take a reference this [commit that added the support of Classic ELB](https://github.com/wallix/awless/commit/e1c57b54fc38b312224d0c901b8798c8bb50479f). It is a very good real life example to see how to integrate a new service.
+Now the method to help you understand this process is to take as reference this [commit that added the support of Classic ELB](https://github.com/wallix/awless/commit/e1c57b54fc38b312224d0c901b8798c8bb50479f). It is a very good real life example to see how to integrate a new service.
 
 The following files from the commit starting by `gen_` are generated code (check out [documentation on code generation in awless](./Code-Generation))
 
