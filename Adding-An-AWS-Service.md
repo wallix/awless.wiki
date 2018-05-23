@@ -31,7 +31,7 @@ The following files from the commit starting by `gen_` are generated code (check
 - `cloud/rdf/gen_rdf.go`
 - `cloud/properties/gen_properties.go`
 
-This commit should be self documenting but it can be a bit hard to see what is going on, so let us point to some important files in this commit :
+This commit should be self documenting but it can be a bit hard to see what is going on, so let us point to some important files in this commit:
 
 - `acceptance/aws/classicloadbalancer_test.go`: main Test Driven file that you start from when you design a new service. That is where you can start thinking of how the commands will behave and look like. This is behaviour driven development.
 - `aws/conv/convert.go` (and `aws/conv/convert_test.go`): mostly transform functions that allow to convert AWS complicated data structure to more friendly structure and format, usually for display.
