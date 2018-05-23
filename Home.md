@@ -6,10 +6,9 @@
 
 Check out other wiki links on the right hand menu.
 
-Here is a video of a few awless commands:
+Here is a video (in apng format) of a few awless commands:
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/wiki/wallix/awless/apng/awless-demo.png"><img src="https://raw.githubusercontent.com/wiki/wallix/awless/apng/awless-demo.png" alt="video of a few awless commands"></a>
 <br/>
-<em>Note that this video is in <a href="https://en.wikipedia.org/wiki/APNG">APNG</a>. On Chrome, you need <a href="https://chrome.google.com/webstore/detail/apng/ehkepjiconegkhpodgoaeamnpckdbblp">an extension</a> to view it.</em>
 </p>
