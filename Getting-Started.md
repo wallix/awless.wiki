@@ -69,7 +69,7 @@ For instance, flag `-r` overwrites `AWS_DEFAULT_REGION` which overwrites `awless
 
 Awless has commands, subcommands and flag completion. It becomes really useful for CRUD one-liners when managing resources, for example.
 
-Read the wiki page for setting up autocompletion for [bash](https://github.com/wallix/awless/wiki/Setup-Autocomplete#bash) or [zsh](https://github.com/wallix/awless/wiki/Setup-Autocomplete#zsh).
+Read the wiki page for setting up [autocompletion](https://github.com/wallix/awless/wiki/Autocompletion-bash-&-zsh)
 
 ## First `awless` commands
 
